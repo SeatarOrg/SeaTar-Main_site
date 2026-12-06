@@ -1,26 +1,25 @@
-# 内容与品牌资产协议 / Content & Brand License
+# 协议说明 / License Notes
 
 ## 中文
 
-本仓库中的**文字内容**（页面文案、`data/posts.json` 中的文章摘要、文档）与**图片**（`assets/images/`、`assets/og-image.png`、图标 `assets/icons/`），以 [知识共享 署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh) 发布。转载或改编时请注明「来源：海渡 SeaTar」并附上原始链接。
+**本站**（本仓库中的全部代码、文字、图片和数据）以 [知识共享 署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh) 发布，协议全文见 [`LICENSE`](LICENSE)。你可以自由复制、修改、再发布，包括商业用途，只需注明「来源：海渡 SeaTar」并附上原始链接 <https://www.seatar.org/>。
 
-**品牌标识不在此列。** 「海渡」「SeaTar」名称与 `assets/brand/` 下的 Logo 可以用于介绍、报道、链接到本组织，但不得用于暗示你的项目由海渡发起或背书，也不得修改后作为其他组织的标识使用。
+**组织的开源项目**（如项目区列出的各个仓库）统一以 [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html) 开源，以各项目仓库中的 `LICENSE` 为准。本站的 CC BY 4.0 协议不适用于这些项目。
 
-**第三方资源**按其原协议使用：
+**以下内容不在 CC BY 4.0 范围内：**
 
-| 资源 | 协议 |
+| 内容 | 说明 |
 | --- | --- |
+| 品牌标识 | 「海渡」「SeaTar」名称与 `assets/brand/` 下的 Logo。可以用于介绍、报道、链接到本组织，但不得用于暗示你的项目由海渡发起或背书，也不得修改后作为其他组织的标识使用（CC BY 4.0 第 2(b)(2) 条同样不授予商标权）。 |
 | Inter 字体（`assets/fonts/inter-latin-var.woff2`） | SIL Open Font License 1.1 |
 | JetBrains Mono 字体（`assets/fonts/jetbrains-mono-latin.woff2`） | SIL Open Font License 1.1 |
-| Noto Sans SC（仅用于 Logo 文字转曲，未随站点分发） | SIL Open Font License 1.1 |
-| Lucide 图标（`index.html` 内联 sprite 中的 UI 图标） | ISC License |
-
-代码部分见 [`LICENSE`](LICENSE)（MIT）。
+| Lucide 图标（`index.html`、`404.html` 内联的 UI 图标） | ISC License；其中源自 Feather 的图标为 MIT License |
+| 成员头像 | 通过 GitHub 加载的头像归各成员本人所有 |
 
 ## English
 
-Written content and images in this repository are released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Please credit "SeaTar" with a link to the original.
+**This site** (all code, text, images and data in this repository) is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The full text is in [`LICENSE`](LICENSE). Please credit "SeaTar" with a link to <https://www.seatar.org/>.
 
-The SeaTar / 海渡 name and the logos in `assets/brand/` are not covered by CC BY 4.0. You may use them to refer or link to SeaTar, but not to imply endorsement or as the mark of another organization.
+**SeaTar's open-source projects** are released under [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html); the `LICENSE` file in each project repository is authoritative. This site's CC BY 4.0 license does not apply to them.
 
-Third-party fonts and icons keep their original licenses (see the table above). Source code is MIT licensed, see [`LICENSE`](LICENSE).
+**Not covered by CC BY 4.0:** the SeaTar / 海渡 name and the logos in `assets/brand/` (you may use them to refer or link to SeaTar, but not to imply endorsement or as the mark of another organization); the Inter and JetBrains Mono fonts (SIL OFL 1.1); Lucide icons (ISC, with Feather-derived icons under MIT); and member avatars loaded from GitHub, which belong to their owners.

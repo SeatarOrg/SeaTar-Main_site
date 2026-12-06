@@ -18,7 +18,7 @@ window.SEATAR_I18N_EN = {
   'cta.join': 'Join us',
 
   /* 提示条 */
-  'notice.text': 'Content on this site is shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
+  'notice.text': 'This site is shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
   'notice.close': 'Dismiss notice',
 
   /* 导航与抽屉 */
@@ -37,10 +37,10 @@ window.SEATAR_I18N_EN = {
 
   /* 首屏 */
   'hero.eyebrow': 'Nonprofit · Open source · Nothing held back',
-  'hero.title': 'Technology as open as the sea,<br><span class="hero__accent">ferried</span> to everyone who needs it',
+  'hero.title': 'Technology as open as the <span class="hero__accent">sea</span>,<br><span class="hero__accent">ferried</span> to everyone who needs it',
   'hero.lead': 'SeaTar is a nonprofit tech collective. We open-source every project, work in the open, and share what we learn without holding anything back.',
   'hero.browse': 'Browse projects',
-  'hero.license': 'MIT / CC BY 4.0 licensed',
+  'hero.license': 'Projects under GPLv3 · This site under CC BY 4.0',
 
   /* 数据条（JSON 加载失败时的静态兜底） */
   'stats.label': 'SeaTar at a glance',
@@ -53,7 +53,7 @@ window.SEATAR_I18N_EN = {
   'about.title': 'Why we built SeaTar',
   'about.lead': 'Technical knowledge is as vast as the sea, yet it often stays stuck on a few people’s hard drives. SeaTar ferries it to the people who need it. No tickets, nothing held in reserve.',
   'about.v1.title': 'Fully open source',
-  'about.v1.text': 'All code, design files, and docs are released under open licenses. What you see is everything. There is no hidden “pro” edition.',
+  'about.v1.text': 'Every project is open source under GPLv3, with design files and docs published alongside. What you see is everything. There is no hidden “pro” edition.',
   'about.v2.title': 'Nothing held back',
   'about.v2.text': 'The pitfalls we hit, the plans we scrapped, and the reasons behind each decision all go into the docs. The process is worth sharing as much as the result.',
   'about.v3.title': 'Public good first',
@@ -133,8 +133,8 @@ window.SEATAR_I18N_EN = {
   'footer.c3.l1': 'Our mission',
   'footer.c3.l2': 'Contact us',
   'footer.c3.l3': 'Brand assets',
-  'footer.c3.l4': 'Licenses',
-  'footer.copy': '© 2026 SeaTar · Code under MIT, content under CC BY 4.0',
+  'footer.c3.l4': 'Site license',
+  'footer.copy': '© 2026 SeaTar · This site under CC BY 4.0, our projects under GPLv3',
   'footer.host': 'Hosted on GitHub Pages · <a href="https://github.com/Seatar-org/SeaTar-Main_site/edit/main/index.html" target="_blank" rel="noopener">Edit this page on GitHub</a>',
 
   /* 404 */

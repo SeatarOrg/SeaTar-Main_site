@@ -1,29 +1,30 @@
-# 海渡 SeaTar 官网 · 交付文档
+# 海渡 SeaTar 官网 · 维护文档
+
+面向维护者：部署方法、实现说明、数据格式和待办事项。只想了解项目的话，看 [README](README.md) 就够了。
 
 | 项目 | 内容 |
 | --- | --- |
-| 交付物 | 可直接部署到 GitHub Pages 的静态官网（单页滚动 + 404） |
+| 站点 | 静态单页 + 404 页，由 GitHub Pages 发布 |
 | 设计依据 | 《海渡 SeaTar 官网美术设计规范》v1.0（2026-12-04） |
-| 技术栈 | 原生 HTML + CSS + JavaScript，**无框架、无构建步骤** |
+| 技术栈 | 原生 HTML + CSS + JavaScript，无框架、无构建步骤 |
 | 仓库 | [Seatar-org/SeaTar-Main_site](https://github.com/Seatar-org/SeaTar-Main_site)，`main` 分支根目录 |
 | 域名 | <https://www.seatar.org/>（根目录 `CNAME` 文件） |
-| 交付日期 | 2026-12-05 |
-| 文档版本 | 1.1（v1.1 修订内容见第 12 节） |
 | 语言 | 中文 / English，可切换（见 7.1 节） |
+| 当前版本 | v1.2（2026-12-05），更新记录见第 12 节 |
 
 ---
 
-## 1. 交付概览
+## 1. 概览
 
-本次交付把规范从「长什么样、放在哪、怎么动」落成了可部署的页面：
+网站把美术规范中「长什么样、放在哪、怎么动」的要求落成了可部署的页面：
 
 - **页面**：首页（10 个区块：提示条 → 导航 → 首屏 → 数据条 → 关于 → 项目 → 分享 → 参与 → 社区 → 结尾行动 → 页脚）、404 页。
 - **样式**：设计 Token 与规范第 12 章一一对应，组件样式覆盖第 6 章全部 18 个组件。
 - **脚本**：导航状态、移动端抽屉、区块高亮、中英切换、项目筛选、数据渲染、复制、数字递增、出现动效、减弱动效、按钮加载态。
-- **英文版**：页面固定文案在 `js/i18n-en.js`，项目 / 文章 / 数据条的英文在 `data/*.json` 每条记录的 `en` 字段。
-- **仓库文件**：`LICENSE`（MIT）、`LICENSE-CONTENT.md`（CC BY 4.0 与品牌标识说明）、`robots.txt`、`sitemap.xml`。
+- **英文版**：页面固定文案在 `js/i18n-en.js`；数据条、项目、成员的英文在 `data/*.js` 里以 `_en` 结尾的字段，文章的英文在 `data/posts.json` 每条记录的 `en` 字段。
+- **仓库文件**：`LICENSE`（CC BY 4.0 全文）、`LICENSE-CONTENT.md`（协议适用范围、品牌标识与第三方资源说明）、`robots.txt`、`sitemap.xml`。
 - **资产**：Logo 四件套（文字已转曲）、5 个品牌图标、星点图、23 个占位头像、favicon、Apple Touch Icon、1200×630 分享卡片。
-- **数据**：项目、文章、数据条分别存放于 `data/*.json`，增删内容不需要改页面结构。
+- **数据**：数据条、开源项目、同船的人分别在 `data/stats.js`、`data/projects.js`、`data/crew.js`（文件开头有中文修改说明和模板），文章在 `data/posts.json`。增删内容不需要改页面结构。
 
 预览方式见第 2 节；规范逐条落地对照见第 4 节。
 
@@ -31,22 +32,20 @@
 
 ## 2. 部署与预览
 
-### 2.1 部署到 GitHub Pages（4 步）
+### 2.1 部署到 GitHub Pages
 
-1. 仓库已存在：[Seatar-org/SeaTar-Main_site](https://github.com/Seatar-org/SeaTar-Main_site)（2026-12-05 创建，目前为空，默认分支 `main`）。
-2. 把本目录下的**全部文件**推到仓库根目录：
+源码已在 [Seatar-org/SeaTar-Main_site](https://github.com/Seatar-org/SeaTar-Main_site) 的 `main` 分支。之后的修改照常提交并推送即可，Pages 会在一两分钟内自动重新发布：
 
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: SeaTar 官网 v1.1"
-   git branch -M main
-   git remote add origin https://github.com/Seatar-org/SeaTar-Main_site.git
-   git push -u origin main
-   ```
+```bash
+git add .
+git commit -m "说明这次改了什么"
+git push
+```
 
-3. 仓库 **Settings → Pages → Build and deployment**：Source 选 `Deploy from a branch`，Branch 选 `main` / `/ (root)`，保存。**Custom domain** 填 `www.seatar.org`（根目录的 `CNAME` 文件已写好，推送后通常会自动填入），DNS 检查通过后勾选 **Enforce HTTPS**。
-4. 在域名服务商处添加 DNS 记录：
+首次开启 Pages 时需要做两件事：
+
+1. 仓库 **Settings → Pages → Build and deployment**：Source 选 `Deploy from a branch`，Branch 选 `main` / `/ (root)`，保存。**Custom domain** 填 `www.seatar.org`（根目录的 `CNAME` 文件已写好，通常会自动填入），DNS 检查通过后勾选 **Enforce HTTPS**。
+2. 在域名服务商处添加 DNS 记录：
 
    | 主机记录 | 类型 | 值 | 说明 |
    | --- | --- | --- | --- |
@@ -61,7 +60,7 @@
 
 ### 2.2 本地预览（必须走 HTTP）
 
-页面通过 `fetch()` 读取 `data/*.json`，**直接双击 `index.html`（`file://`）会导致数据区空白**。请起一个本地静态服务：
+页面通过 `fetch()` 读取 `data/posts.json`，**直接双击 `index.html`（`file://`）会导致文章区空白**（数据条、项目、成员用 `<script>` 加载，不受影响）。请起一个本地静态服务：
 
 ```bash
 # 任选其一
@@ -81,8 +80,8 @@ SeaTar-Main_site/
 ├── favicon.svg  favicon-32.png  apple-touch-icon.png
 ├── .nojekyll                  # 关闭 Jekyll
 ├── robots.txt  sitemap.xml    # 搜索引擎（sitemap 含中英 hreflang）
-├── LICENSE                    # 代码：MIT
-├── LICENSE-CONTENT.md         # 文字与图片：CC BY 4.0；品牌标识另行说明
+├── LICENSE                    # 本站协议：CC BY 4.0 全文
+├── LICENSE-CONTENT.md         # 协议适用范围；品牌标识与第三方资源除外
 ├── README.md  DELIVERY.md     # 说明文档（不参与页面渲染）
 ├── assets/
 │   ├── brand/                 # Logo 各版本、星点图
@@ -97,7 +96,10 @@ SeaTar-Main_site/
 │   ├── main.js                # 全部交互
 │   └── i18n-en.js             # 英文词典，切到 EN 时才加载
 └── data/
-    ├── projects.json  posts.json  stats.json
+    ├── stats.js               # 数据条
+    ├── projects.js            # 开源项目
+    ├── crew.js                # 同船的人
+    └── posts.json             # 技术分享文章
 ```
 
 ---
@@ -170,7 +172,7 @@ SeaTar-Main_site/
 | 6.9 卡片 | 项目卡 7 段结构、悬停上移 4px + 图标底色加深、整卡可点击（标题链接伪元素铺满）；价值卡无边框 sea-50；文章卡左侧 4px 竖条悬停出现 | `.project-card` `.value-card` `.article-card` |
 | 6.10 代码块 | 深色 `sea-800` + 40px 工具条 + 语言名 + 复制按钮；6 组语法高亮色；复制后图标变对勾、文案「已复制」、`success-on-dark`，2s 复原，`aria-live` 播报；复制时自动去掉行首 `$ ` | `.code` `.code__copy` `.tok-*` |
 | 6.11 导航栏 | 桌面 72px / 移动 60px；透明态↔吸顶态 240ms；吸顶 `white/88%` + `blur(12px)`，不支持时退回纯白；当前区块 2px×16px 圆头横条；移动端抽屉 `min(86vw,360px)`、焦点锁环、Esc/遮罩/链接关闭、关闭后焦点回到菜单按钮、打开时锁定页面滚动 | `.topbar` `.nav` `.drawer` |
-| 6.12 语言切换 | 32px 分段控件、40px 段宽、`aria-pressed` | `.lang`（启用条件见 10.1） |
+| 6.12 语言切换 | 32px 分段控件、40px 段宽、`aria-pressed`、选中块 200ms 横向滑动 | `.lang`（工作方式见 7.1） |
 | 6.13 区块标题组 | 眉标（16×2px 橙短横线 + 大写）+ 标题 + 导语；项目区/分享区桌面端左对齐并在标题底边齐平处放文字按钮 | `.t-overline` `.section-head` `.section-head-row` |
 | 6.14 数据条 | 白卡 + `radius-xl` + `shadow-lg` + 4 等分竖分隔线；数字 `stat` 字号、单位 `amber-600`；进入视口 0→目标值 1200ms `ease-out`；移动端 2×2 十字分隔线、内边距 24px | `.stats-card` `.stat` |
 | 6.15 步骤条 | 48px 圆形序号、2px `sea-200` 虚线航线 6 实 6 空、末步实心橙圆（`amber-600` 描边保证 3:1）；移动端竖排 | `.steps` `.step` |
@@ -194,7 +196,7 @@ SeaTar-Main_site/
 | 8.5 项目 | 左对齐标题组 + 右侧「查看全部项目」；筛选 5 项；桌面 3 列 / 平板 2 列 / 移动 1 列；切换筛选 160ms 淡出 + 200ms 淡入（不做位置飞移）；空状态 = 64px ferry + 文案 + 描边按钮 |
 | 8.6 分享 | 7/5 两栏；精选卡 16:9 封面（`sea-800` 底 + 64px `sea-300` 灯塔）+ 眉标/标题/摘要/元信息；右栏 3 张无图卡片以 1px 分隔线相连；下方全宽代码块「如何复用项目」 |
 | 8.7 参与 | 居中标题组 + 4 步步骤条 + 3 张参与方式卡（`sm` 描边按钮） |
-| 8.8 社区 | 64px 圆形头像墙（桌面 12/行、平板 8/行、移动 5/行 48px）+ 末尾「+37」；悬停放大 1.08 并出提示气泡；合作伙伴 Logo 36px、灰度 60%、悬停还原 |
+| 8.8 社区 | 64px 圆形头像墙（桌面 12/行、平板 8/行、移动 5/行 48px）+ 末尾「+N」；悬停放大 1.08 并出提示气泡；合作伙伴 Logo 36px、灰度 60%、悬停还原 |
 | 8.9 结尾行动区 | 顶部 80px 波浪 + 纯色 sea-900 + 右上三颗星（12/16/24px，透明度 100/60/30%）+ 居中标题导语 + 双 `lg` 按钮 + 邮箱补充 |
 | 8.10 页脚 | 12 列：品牌栏（反白 Logo + 使命 + 3 个 `sm` 图标按钮）+ 三个链接栏；下半部分 48px 后分割线 + 两侧版权信息；移动端链接栏 2 列 |
 | 8.11 404 | `404.html`：整屏 sea-900 + 星点 + 120px `sea-300` ferry + display「404」+ 导语 + `lg` 强调按钮，导航保持透明态 |
@@ -214,7 +216,7 @@ SeaTar-Main_site/
 | 图片 | 装饰性（星点、波浪、罗盘、图标）`aria-hidden`；头像有 `alt` |
 | 触控 | 移动端按钮 ≥ 44×44（`sm` 用透明区补足）；相邻点击区间距 ≥ 8px |
 | 颜色不作为唯一信息 | 状态标签同时有文字与圆点；选中的筛选标签同时有对勾 |
-| 语言 | `<html lang="zh-CN">`，切英文时接口已预留（见 10.1） |
+| 语言 | 默认 `<html lang="zh-CN">`，切到英文时改为 `lang="en"`（见 7.1） |
 | 视口缩放 | 200% 下无横向滚动（代码块自身可横向滚动） |
 
 ---
@@ -280,7 +282,7 @@ SeaTar-Main_site/
 | 区块高亮 | 以视口中线判定当前区块，写 `aria-current="true"`，横条 2px×16px | 桌面与抽屉链接同步 |
 | 抽屉 | 打开→锁滚动→聚焦第一个链接；Tab 循环；Esc / 遮罩 / 链接关闭；关闭后焦点回菜单按钮 | `void offsetWidth` 强制重排保证过渡生效 |
 | 项目筛选 | `role="radiogroup"`，左右方向键切换；160ms 淡出 → 换卡 → 200ms 淡入；`aria-live` 播报 | 整卡点击由标题链接的 `::after` 铺满 |
-| 数据渲染 | `fetch data/*.json` 渲染项目卡、精选文章 + 文章列表、数据条 | 失败时项目区显示「数据加载失败」并给出空状态 |
+| 数据渲染 | 读取 `data/stats.js`、`data/projects.js`、`data/crew.js` 写入的全局变量，渲染数据条、项目卡、头像墙；`fetch data/posts.json` 渲染文章 | 数据文件格式出错时，项目区显示「加载失败」，控制台给出提示 |
 | 数字递增 | `IntersectionObserver` 进入视口（阈值 0.4）后 1200ms `ease-out` 从 0 递增 | 减弱动效时直接显示终值；未进入视口时保留真实数值 |
 | 复制 | `navigator.clipboard` + `execCommand` 兜底；去掉行首 `$ `；2s 后复原 | 成功才切「已复制」，失败播报「请手动选择代码」 |
 | 回到顶部 | 超过 0.9 屏淡入；点击平滑回顶并把焦点交给「跳到主要内容」 | |
@@ -310,66 +312,86 @@ SeaTar-Main_site/
 
 ## 8. 数据维护
 
-三份 JSON 是页面内容的唯一来源，改 JSON 即改页面。
+四个数据文件是页面内容的唯一来源，改文件即改页面。前三个是 `.js` 文件而不是 JSON，因为 JS 允许写中文注释、允许末尾多一个逗号，不熟悉代码的成员照着文件开头的说明就能改。每个文件开头都有完整的字段说明，这里只列要点。
 
-### 8.1 `data/projects.json`
+| 文件 | 内容 | 写入的全局变量 |
+| --- | --- | --- |
+| `data/stats.js` | 数据条 4 个数字 | `window.SEATAR_STATS` |
+| `data/projects.js` | 开源项目卡片 | `window.SEATAR_PROJECTS` |
+| `data/crew.js` | 同船的人头像墙 | `window.SEATAR_CREW` |
+| `data/posts.json` | 技术分享文章 | 由 `fetch()` 读取 |
 
-```jsonc
-{
-  "updated": "2026-12-04",              // 人工维护的时间戳
-  "categories": [                        // 筛选标签（顺序即展示顺序）
-    { "id": "all", "label": "全部" },
-    { "id": "devtools", "label": "开发工具" }
-  ],
-  "items": [
-    {
-      "id": "ferry-cli",
-      "name": "渡口 CLI",
-      "summary": "3 行以内、固定显示 3 行的简介",
-      "category": "devtools",            // 对应 categories[].id
-      "tags": ["TypeScript", "Node.js"], // 最多展示 3 个，超出显示 +N
-      "status": "hiring",                // hiring | done | stable | archived
-      "statusLabel": "招募中",            // 标签文字（颜色由 status 决定）
-      "repo": "https://github.com/Seatar-org/ferry-cli",
-      "demo": "https://seatar-org.github.io/ferry-cli",
-      "stars": 1240,                     // 1000 以上自动显示 1.2k
-      "forks": 86,
-      "icon": "ferry"                    // ferry | wave | lighthouse | star-4 | book-open | anchor …
-    }
-  ]
-}
+`index.html` 在 `js/main.js` 之前用 `defer` 加载前三个文件，顺序有保证。文件改出格式错误时，浏览器控制台会报出行号，`main.js` 也会额外打一行中文提示；项目区显示「加载失败」，数据条保留 HTML 里的静态数字，头像墙为空。
+
+### 8.1 `data/stats.js`
+
+```js
+{ value: '3.2k', label: '累计 Star', label_en: 'GitHub stars' },
 ```
 
-首页最多渲染 6 张卡片；新增项目直接往 `items` 里加即可。
+`value` 直接写成页面上显示的样子：`'12'`、`'3.2k'`、`'1,200'`、`'500+'`、`'2万'` 都可以。脚本会拆出数字部分做递增动画，小数位数和千分位逗号按原样保留，数字后面的单位以 `amber-600` 显示。拆不出数字的（如 `'若干'`）原样显示，不做动画。
 
-### 8.2 `data/posts.json`
+### 8.2 `data/projects.js`
+
+```js
+{
+  name: '渡口 CLI',        name_en: 'Ferry CLI',
+  summary: '一两句话简介',   summary_en: '…',
+  category: '开发工具',     category_en: 'Developer tools',
+  tags: ['TypeScript', 'Node.js'],          // 最多显示 3 个，超出显示 +N；可另写 tags_en
+  status: '招募中',         // 招募中 | 开发中 | 稳定版 | 已完成 | 已归档，决定标签颜色和英文文字
+  repo: 'https://github.com/Seatar-org/ferry-cli',
+  license: 'GPL-3.0',      // 可省略，默认 GPL-3.0，显示在卡片底部
+  stars: '1.2k',           // 可写数字或文字，省略则不显示
+  forks: 86,
+  icon: 'ferry',           // ferry | wave | lighthouse | star-4 | book-open | anchor | code | pen-tool | users
+},
+```
+
+筛选按钮根据项目里出现过的 `category` 自动生成，顺序按首次出现的先后，前面自动加「全部」；只有一种分类时整行隐藏。首页最多显示前 6 个项目。`status` 写了表外的文字也能显示，用中性灰色标签。旧的英文状态值（`hiring`、`done` 等）仍然兼容。
+
+### 8.3 `data/crew.js`
+
+```js
+total: 86,                 // 贡献者总数；0 表示按成员数计算
+moreLink: '…',             // 「+N」的跳转地址
+members: [
+  { name: '显示名', github: 'GitHub用户名' },
+  { name: '显示名', avatar: 'assets/avatars/xxx.png' },
+],
+```
+
+填了 `github`，头像取 `https://github.com/<用户名>.png?size=128`，点击跳到个人主页；填了 `avatar` 则优先用本地图片。图片加载失败或两者都没填时，显示名字的第一个字（`sea-100` 底、`sea-600` 字）。头像墙最多 24 格，成员数或 `total` 超出时，最后一格显示「+N」。用户名会先校验格式（字母、数字、连字符），不合法的不会拼进网址。
+
+`total` 和 `data/stats.js` 里「贡献者」的数字是两个独立字段，需要手动保持一致。
+
+### 8.4 `data/posts.json`
 
 `featured: true` 的那篇进左侧精选卡（无则取第一篇），其余取前 3 篇进右栏列表。`cover` 留空时用「`sea-800` 底 + 居中 `sea-300` 灯塔」兜底，填了图片路径则显示 16:9 封面。
 
-### 8.3 `data/stats.json`
+### 8.5 英文字段
 
-`value`（数字）、`suffix`（单位，如 `k`，会以 `amber-600` 呈现）、`label`（说明）、`decimals`（小数位，0–3）。顺序即展示顺序，建议保持 4 项以对应 4 等分卡片。`key` 为 `contributors` 的那一项同时决定头像墙末尾「+N」的数字。
+`data/*.js` 三个文件用扁平写法：在字段名后加 `_en`（如 `name_en`、`label_en`、`tags_en`），留空就显示中文。
 
-### 8.4 英文字段
-
-三份 JSON 的每条记录都可以带一个 `en` 对象，只写需要翻译的字段，其余字段（链接、数字、图标）共用：
+`data/posts.json` 的每条记录带一个 `en` 对象，只写需要翻译的字段，其余字段（链接、日期）共用：
 
 ```jsonc
 {
-  "name": "海图手册",
-  "summary": "从零到上线的工程实践手册……",
-  "tags": ["Markdown", "教程", "工程实践"],
-  "statusLabel": "已完成",
+  "category": "工程实践",
+  "title": "不引入框架，也能把静态站点做到 Lighthouse 100 分",
+  "excerpt": "……",
+  "date": "2026-11-28",
+  "readingTime": 14,
+  "url": "https://github.com/Seatar-org/blog/…",
   "en": {
-    "name": "Sea Chart Handbook",
-    "summary": "An engineering handbook from zero to production……",
-    "tags": ["Markdown", "Tutorial", "Engineering"],
-    "statusLabel": "Complete"
+    "category": "Engineering",
+    "title": "A Lighthouse 100 static site, without a framework",
+    "excerpt": "……"
   }
 }
 ```
 
-可翻译字段：项目的 `name` / `summary` / `tags` / `statusLabel`，分类的 `label`，文章的 `category` / `title` / `excerpt`，数据条的 `label`。渲染时所有 JSON 文本都会转义，链接只接受 `http(s)://`、`mailto:` 和站内路径。
+渲染时所有数据文本都会转义，链接只接受 `http(s)://`、`mailto:` 和站内路径。
 
 ---
 
@@ -396,33 +418,32 @@ SeaTar-Main_site/
 
 ---
 
-## 10. 与规范的差异 / 待确认项
+## 10. 待办与实现取舍
 
-以下不是遗漏，而是需要你方提供素材或确认后再定稿的部分，均已在代码中留好接口。
+以下是还需要补充素材或确认的部分。代码里都已留好位置，替换内容即可，不用改结构。
 
-### 10.1 英文版（v1.1 已启用）
+### 10.1 英文文案审读
 
-v1.0 中 EN 为禁用状态。v1.1 已补齐全站英文文案并启用切换，实现方式见 7.1 节。英文文案由开发方撰写，**上线前建议由母语者或组织成员通读一遍**，尤其是首屏标题（"ferried" 对应「渡」字的橙色强调）和引言。
+全站英文文案已经写好并启用（实现方式见 7.1 节），但还没有经过母语者审读。建议由组织成员通读一遍，尤其是首屏标题（"ferried" 对应「渡」字的橙色强调）和引言。
 
-### 10.2 占位内容清单
+### 10.2 内容待办
 
-| 占位项 | 现状 | 替换方式 |
+| 事项 | 现状 | 怎么处理 |
 | --- | --- | --- |
 | GitHub 账号 | 已替换为 `github.com/Seatar-org`（2026-12-05） | — |
 | 主站仓库 | 已替换为 `Seatar-org/SeaTar-Main_site`（编辑此页、贡献指南、行为准则、开源协议、品牌资源、代码示例） | 仓库里需补 `CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`，否则这两个链接 404 |
 | 域名 | 已替换为 `www.seatar.org`（canonical、og、sitemap、robots、`CNAME`） | 配置 DNS，见 2.1 节 |
 | 联系邮箱 | `hello@seatar.org` | 域名已对上，但需确认这个邮箱真实存在并有人收信；否则全局替换 |
-| 分享卡片图片 | `assets/og-image.png` 是渲染好的位图，右下角印有域名 | 如图上仍是旧域名，需按 5.2 节参数重新导出（v1.1 环境无法运行渲染脚本） |
-| 示例项目与文章 | `data/*.json` 中的仓库（`ferry-cli`、`tide`、`blog` 等）在 `Seatar-org` 下并不存在 | 换成真实项目后再上线，否则卡片点进去都是 404 |
-| 贡献者头像 | 23 个字母占位 SVG（`assets/avatars/`） | 换成真实头像（建议 128×128 WebP/PNG），并改 `js/main.js` 顶部的 `CREW` 数组（填 GitHub 用户名，同时作为头像文件名） |
-| 贡献者链接 | 占位期间所有头像都链到组织页 | 换成真实用户名后，把 `js/main.js` 中的 `CREW_PROFILE` 改为 `true`，头像即链到各自主页 |
-| 贡献者总数 | 由 `data/stats.json` 的 `contributors` 决定，「+N」= 总数 − 已展示头像数 | 只改 JSON 即可 |
-| 英文文案 | 开发方撰写 | 母语者审读 `js/i18n-en.js` 与 `data/*.json` 的 `en` 字段 |
+| 分享卡片图片 | `assets/og-image.png` 是渲染好的位图，右下角印有域名 | 如图上仍是旧域名，需按 5.2 节参数重新导出 |
+| 示例项目与文章 | `data/projects.js`、`data/posts.json` 中的仓库（`ferry-cli`、`tide`、`blog` 等）在 `Seatar-org` 下并不存在 | 换成真实项目后再上线，否则卡片点进去都是 404 |
+| 同船的人 | `data/crew.js` 里是 23 个示例成员，头像为本地占位图 | 换成真实成员，填 GitHub 用户名即可自动取头像（见 8.3 节） |
+| 贡献者总数 | `data/crew.js` 的 `total` 与 `data/stats.js` 的「贡献者」 | 两处手动保持一致 |
+| 英文文案 | 已写好，未经母语者审读 | 审读 `js/i18n-en.js`、`data/*.js` 的 `_en` 字段与 `data/posts.json` 的 `en` 字段 |
 | 「开放任务」等按钮 | 链到 GitHub 搜索：`user:Seatar-org label:"good first issue"` / `documentation` / `design` | 确认仓库里实际使用的 Issue 标签名 |
 | 合作伙伴 | 4 个示例 Logo（内联 SVG） | 替换为真实 Logo；**没有合作伙伴时删除 `<div class="partners" id="partners">` 整段**（8.8 节要求整段隐藏） |
-| 项目 / 文章 / 数据条 | 示例数据 | 改 `data/*.json` |
+| 项目 / 文章 / 数据条 | 示例数据 | 改 `data/stats.js`、`data/projects.js`、`data/posts.json` |
 
-### 10.3 已做的合理判断（如与预期不符可直接调）
+### 10.3 实现取舍（如与预期不符可直接调整）
 
 | 事项 | 处理 | 依据 |
 | --- | --- | --- |
@@ -445,21 +466,26 @@ v1.0 中 EN 为禁用状态。v1.1 已补齐全站英文文案并启用切换，
 | --- | --- |
 | 颜色 / 间距 / 圆角 / 阴影 | `css/tokens.css`（改一处全站生效） |
 | 按钮、卡片等样式 | `css/main.css`，按文件内 24 个小节的注释定位 |
-| 文案 | `index.html` / `data/*.json` |
-| 项目、文章、数据条 | `data/projects.json` / `posts.json` / `stats.json` |
+| 文案 | `index.html` |
+| 数据条 | `data/stats.js` |
+| 开源项目 | `data/projects.js` |
+| 同船的人 | `data/crew.js` |
+| 技术分享文章 | `data/posts.json` |
 | 图标 | `index.html` 顶部的 `<svg class="sprite">`（品牌图标另有 `assets/icons/*.svg` 独立文件，需同步修改） |
 | 品牌图形 | 改 `assets/brand/*.svg`；重出 PNG 见 5.2 |
 | 交互 | `js/main.js`，按文件内模块注释（导航 / 抽屉 / 中英切换 / 筛选 / 渲染 / 复制 / 动效）定位 |
-| 英文文案 | `js/i18n-en.js`（页面固定文案）、`data/*.json` 的 `en` 字段（数据内容） |
-| 贡献者名单 | `js/main.js` 顶部的 `CREW` 与 `CREW_PROFILE` |
+| 英文文案 | `js/i18n-en.js`（页面固定文案）、`data/*.js` 的 `_en` 字段、`data/posts.json` 的 `en` 字段 |
 
 上线后建议每季度检查一次外链有效性。
 
 ---
 
-## 12. v1.1 修订记录（2026-12-05）
+## 12. 更新记录
 
-### 12.1 问题修复
+### 12.1 v1.1 问题修复（2026-12-05）
+
+<details>
+<summary>展开 20 项修复明细</summary>
 
 | 问题 | 原因 | 修复位置 |
 | --- | --- | --- |
@@ -484,13 +510,15 @@ v1.0 中 EN 为禁用状态。v1.1 已补齐全站英文文案并启用切换，
 | 缺少按钮加载态（规范 6.1） | 未实现 | 新增 `.btn__spinner` 与 `SeaTar.setLoading()` |
 | 复制失败时仍可能显示「已复制」 | `execCommand` 返回值未检查 | 检查返回值，失败时播报提示 |
 
-### 12.2 新增
+</details>
 
-英文版与语言切换（7.1 节）、`LICENSE`、`LICENSE-CONTENT.md`、`robots.txt`、`sitemap.xml`、`hreflang` 声明、语言切换滑块动画（规范 6.12 的 200ms 横向滑动）。「开放任务」「认领文档」「参与设计」三个按钮改为链到按标签筛选的 GitHub Issue 搜索，「提议一个项目」链到 Discussions，「开源协议」链到仓库内的 `LICENSE`。
+### 12.2 v1.1 新增（2026-12-05）
 
-### 12.3 部署前手动检查清单
+英文版与语言切换（7.1 节）、`LICENSE`、`LICENSE-CONTENT.md`、`robots.txt`、`sitemap.xml`、`hreflang` 声明、语言切换滑块动画（规范 6.12 的 200ms 横向滑动）。「开放任务」「认领文档」「参与设计」三个按钮链到按标签筛选的 GitHub Issue 搜索，「提议一个项目」链到主站仓库的新建 Issue 页，「开源协议」链到仓库内的 `LICENSE`。
 
-v1.1 没有在浏览器中运行过，请本地起服务（2.2 节）后逐条确认：
+### 12.3 上线前检查清单
+
+v1.1 的改动没有在浏览器中实际运行过，请本地起服务（2.2 节）后逐条确认：
 
 1. 桌面宽度打开首页，控制台无报错；项目卡、文章列表、数据条、头像墙都有内容。
 2. 点 EN：全站文案变英文，`<html lang="en">`，项目和文章是英文；刷新后仍是英文，且不先闪中文。再点「中」恢复。
@@ -503,17 +531,7 @@ v1.1 没有在浏览器中运行过，请本地起服务（2.2 节）后逐条�
 9. 系统开启「减弱动态效果」后刷新，数字直接显示终值，波浪和星星不动。
 10. 用 DevTools 确认 `js/main.js` 体积在 30 KB 预算内（第 3 节）。
 
-### 12.4 仍待提供
-
-GitHub 地址、仓库、域名已于 2026-12-05 替换为真实值（见 12.5 节）。仍待确认的是联系邮箱、分享卡片图片和示例数据，见 10.2 节。
-
-### 12.6 1:1 图形标与 favicon 修复（2026-12-05）
-
-新增 `assets/brand/square/`，见 5.1 节表格末尾。
-
-修复了 `favicon.svg`：文件开头是一段 CSS 风格的 `/* … */` 注释，写在 `<svg>` 之前。SVG 按 XML 解析，根元素之前出现文字属于格式错误，浏览器会加载失败，只能退回 `favicon-32.png`。现在已改为 XML 注释 `<!-- … -->`，图形内容没有变化。
-
-### 12.5 真实地址替换（2026-12-05）
+### 12.4 真实地址替换（2026-12-05）
 
 | 原占位 | 替换为 |
 | --- | --- |
@@ -529,3 +547,23 @@ GitHub 地址、仓库、域名已于 2026-12-05 替换为真实值（见 12.5 �
 最后三项不是简单换名。GitHub API 显示 `Seatar-org` 目前是**个人账号**（类型 User），不是 GitHub 组织，所以 `/orgs/…` 页面和 `org:` 搜索都不存在。如果以后把它转成正式组织（账号 Settings → Organizations → Turn into an organization），可以改回组织成员页和 Discussions。
 
 首页「技术分享」区下方的代码示例改成了克隆主站仓库并本地预览的三条命令，因为原来示例里的 `ferry-cli` 仓库并不存在。
+
+### 12.5 1:1 图形标与 favicon 修复（2026-12-05）
+
+新增 `assets/brand/square/`，见 5.1 节表格末尾。
+
+修复了 `favicon.svg`：文件开头是一段 CSS 风格的 `/* … */` 注释，写在 `<svg>` 之前。SVG 按 XML 解析，根元素之前出现文字属于格式错误，浏览器会加载失败，只能退回 `favicon-32.png`。现在已改为 XML 注释 `<!-- … -->`，图形内容没有变化。
+
+### 12.6 仓库文档调整（2026-12-05）
+
+- `README.md` 改为面向访客的仓库首页：居中 Logo（跟随 GitHub 深浅色主题切换）、一句话介绍、本地运行、修改入口、贡献方式、协议，末尾附可折叠的英文简介。部署与实现细节集中到本文档。
+- `LICENSE` 去掉了正文后追加的适用范围说明，只保留标准协议文本，GitHub 才能识别并在仓库侧栏显示（v1.2 起协议已改为 CC BY 4.0，见 12.7）。
+- 本文档改名为「维护文档」，去掉交付口吻，「待确认项」改为「待办」，更新记录按时间排序，修复明细默认折叠。
+
+### 12.7 v1.2：内容可编辑与协议调整（2026-12-05）
+
+- **首屏标题**：「海」字与「渡」字一样用 `amber-400` 强调，英文版对应 "sea" 与 "ferried"。规范 8.2 节原定只给「渡」上色，此处按组织要求调整。
+- **数据条、开源项目、同船的人**：从 `data/stats.json`、`data/projects.json` 和 `js/main.js` 里写死的成员数组，改为 `data/stats.js`、`data/projects.js`、`data/crew.js` 三个带中文说明和模板的文件（见第 8 节）。数字可直接写 `'3.2k'`；项目状态写中文；筛选分类自动生成；成员填 GitHub 用户名自动取头像，失败时显示首字。旧的 `data/stats.json`、`data/projects.json` 已不再读取，可以删除。
+- **项目卡**：底部新增开源协议标签，默认 `GPL-3.0`。
+- **协议**：本站整体（代码、文字、图片、数据）改为 CC BY 4.0，`LICENSE` 换成 CC BY 4.0 官方全文；组织的开源项目统一为 GPLv3。首屏、提示条、关于区「完全开源」、页脚的协议文案同步修改。品牌标识与第三方字体、图标不在 CC BY 范围内，见 `LICENSE-CONTENT.md`。
+- **上线前需在浏览器确认**：数据条 `'3.2k'` 递增到 3.2 后显示橙色 k；项目筛选按钮自动出现「全部 / 开发工具 / 教程资料 / 公益应用 / 设计资源」；头像墙 23 个头像加「+63」；EN 下项目状态显示英文。

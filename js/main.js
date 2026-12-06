@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SeaTar · main.js  v1.1
+   SeaTar · main.js  v1.2
    无框架、无依赖。负责：提示条、导航、抽屉、区块高亮、中英切换、数据渲染、
    项目筛选、复制、数字递增、出现动效、按钮加载态。
    依据《海渡 SeaTar 官网美术设计规范》6.1 / 6.10–6.18 / 8.5–8.8 / 9 / 10 章
@@ -13,15 +13,11 @@
   var BASE = SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/[^/]*$/, '') : 'js/';
   var LANG_KEY = 'seatar.lang';
   var NOTICE_KEY = 'seatar.notice.dismissed';
-  /* 贡献者总数，需与 data/stats.json 中 contributors 一致。
-     头像墙最多 2 行 × 12 格，最后一格是「+N」，所以最多放 23 个头像（8.8 节） */
-  var CREW_TOTAL = 86;
-  var CREW = [
-    'lin-hai', 'chen-du', 'zhou-ye', 'wu-xing', 'yuki-t', 'huang-shan',
-    'zhao-lan', 'sora-k', 'liu-chuan', 'zheng-mo', 'he-qing', 'mira-p',
-    'sun-yu', 'tang-fan', 'elias-r', 'feng-ya', 'xu-ning', 'rana-d',
-    'cao-ming', 'deng-xi', 'kai-w', 'xie-yuan', 'han-bo'
-  ];
+  /* 数据条、项目、成员的内容在 data/stats.js、data/projects.js、data/crew.js，
+     由 index.html 在本脚本之前加载，分别写入 window.SEATAR_STATS / SEATAR_PROJECTS / SEATAR_CREW。
+     头像墙最多 2 行 × 12 格（8.8 节） */
+  var CREW_MAX = 24;
+  var DEFAULT_LICENSE = 'GPL-3.0';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -77,7 +73,8 @@
       avatarAlt: function (name) { return name + ' 的头像'; },
       crewMore: function (n) { return '查看全部 ' + n + ' 位贡献者'; },
       langSwitched: '已切换到中文',
-      langFailed: '英文版加载失败，请稍后重试'
+      langFailed: '英文版加载失败，请稍后重试',
+      all: '全部'
     },
     en: {
       noticeClosed: 'Notice dismissed',
@@ -94,17 +91,26 @@
       avatarAlt: function (name) { return 'Avatar of ' + name; },
       crewMore: function (n) { return 'See all ' + n + ' contributors'; },
       langSwitched: 'Switched to English',
-      langFailed: 'Could not load the English version. Please try again later.'
+      langFailed: 'Could not load the English version. Please try again later.',
+      all: 'All'
     }
   };
 
   var lang = 'zh';
   function t(key) { return STR[lang][key]; }
 
-  /* 数据里的 en 字段优先（仅英文模式），缺失时回退中文 */
+  /* 数据里的 en 字段优先（仅英文模式），缺失时回退中文。用于 data/posts.json 的 { en: {...} } 写法 */
   function loc(item, field) {
     if (lang === 'en' && item && item.en && item.en[field] != null) return item.en[field];
     return item ? item[field] : '';
+  }
+
+  /* 用于 data/*.js 的扁平写法：英文模式下优先读 字段_en，空着就用中文 */
+  function pickF(item, field) {
+    if (!item) return '';
+    var en = item[field + '_en'];
+    if (lang === 'en' && en != null && en !== '') return en;
+    return item[field] == null ? '' : item[field];
   }
 
   /* ============================================================== 提示条 */
@@ -378,19 +384,29 @@
   /* 数据条只播放一次递增动画；切换语言时重渲染的数字直接显示终值 */
   var statsAnimated = false;
 
+  /* 按小数位输出；sep 为真时加千分位逗号（data/stats.js 里写了 '1,200' 就保留这种格式） */
+  function fmtNum(n, decimals, sep) {
+    var s = Number(n).toFixed(decimals);
+    if (!sep) return s;
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
   function animateCount(el) {
     var target = parseFloat(el.getAttribute('data-count'));
     var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var sep = el.getAttribute('data-sep') === '1';
     if (isNaN(target)) return;
-    if (reduceMotion) { el.textContent = target.toFixed(decimals); return; }
+    if (reduceMotion) { el.textContent = fmtNum(target, decimals, sep); return; }
     var start = null;
     function step(ts) {
       if (start === null) start = ts;
       var p = Math.min((ts - start) / 1200, 1);
       var eased = 1 - Math.pow(1 - p, 3);           /* ease-out */
-      el.textContent = (target * eased).toFixed(decimals);
+      el.textContent = fmtNum(target * eased, decimals, sep);
       if (p < 1) window.requestAnimationFrame(step);
-      else el.textContent = target.toFixed(decimals);
+      else el.textContent = fmtNum(target, decimals, sep);
     }
     window.requestAnimationFrame(step);
   }
@@ -495,47 +511,60 @@
   window.SeaTar = { setLoading: setLoading, setLang: function (l) { return setLang(l, true); } };
 
   /* ============================================================ 项目渲染 */
+  /* data/projects.js 里 status 填中文，这里决定标签颜色和英文文字；也兼容旧的英文写法 */
   var STATUS = {
-    hiring: { cls: 'tag--open', dot: true },
-    done: { cls: 'tag--done', dot: true },
-    stable: { cls: 'tag--done', dot: true },
-    archived: { cls: 'tag--neutral', dot: false }
+    '招募中': { cls: 'tag--open', dot: true, en: 'Seeking help' },
+    '开发中': { cls: 'tag--tech', dot: true, en: 'In progress' },
+    '稳定版': { cls: 'tag--done', dot: true, en: 'Stable' },
+    '已完成': { cls: 'tag--done', dot: true, en: 'Complete' },
+    '已归档': { cls: 'tag--neutral', dot: false, en: 'Archived' }
   };
+  var STATUS_ALIAS = { hiring: '招募中', wip: '开发中', stable: '稳定版', done: '已完成', archived: '已归档' };
 
-  function formatCount(n) {
-    n = Number(n) || 0;
+  /* 数字 1240 → 1.2k；已经写成 '1.2k' 之类的文字原样显示；没填返回空串 */
+  function formatCount(v) {
+    if (v == null || v === '') return '';
+    var n = Number(String(v).replace(/,/g, ''));
+    if (isNaN(n)) return String(v);
     if (n >= 1000) {
-      var v = n / 1000;
-      return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + 'k';
+      var k = n / 1000;
+      return (k >= 10 ? Math.round(k) : Math.round(k * 10) / 10) + 'k';
     }
     return String(n);
   }
 
   function projectCard(item) {
-    var status = STATUS[item.status] || STATUS.hiring;
-    var allTags = loc(item, 'tags') || [];
-    var tags = allTags.slice(0, 3).map(function (tg) {
+    var key = STATUS_ALIAS[item.status] || item.status || '';
+    var st = STATUS[key];
+    var statusText = st ? (lang === 'en' ? st.en : key) : String(key);
+    var tagList = pickF(item, 'tags');
+    if (!Array.isArray(tagList)) tagList = tagList ? [String(tagList)] : [];
+    var tags = tagList.slice(0, 3).map(function (tg) {
       return '<span class="tag tag--tech">' + esc(tg) + '</span>';
     });
-    if (allTags.length > 3) tags.push('<span class="tag tag--neutral">+' + (allTags.length - 3) + '</span>');
+    if (tagList.length > 3) tags.push('<span class="tag tag--neutral">+' + (tagList.length - 3) + '</span>');
+    var stars = formatCount(item.stars);
+    var forks = formatCount(item.forks);
+    var license = item.license || DEFAULT_LICENSE;
     return '' +
-      '<article class="project-card" data-category="' + esc(item.category) + '">' +
+      '<article class="project-card">' +
         '<div class="project-card__top">' +
           '<span class="project-card__icon">' + icon(item.icon || 'wave') + '</span>' +
-          '<span class="tag ' + status.cls + '">' +
-            (status.dot ? '<span class="tag__dot" aria-hidden="true"></span>' : '') + esc(loc(item, 'statusLabel')) +
-          '</span>' +
+          (statusText ? '<span class="tag ' + (st ? st.cls : 'tag--neutral') + '">' +
+            (st && st.dot ? '<span class="tag__dot" aria-hidden="true"></span>' : '') + esc(statusText) +
+          '</span>' : '') +
         '</div>' +
         '<h3 class="project-card__title">' +
-          '<a class="project-card__link" href="' + esc(safeUrl(item.repo)) + '" target="_blank" rel="noopener">' + esc(loc(item, 'name')) + '</a>' +
+          '<a class="project-card__link" href="' + esc(safeUrl(item.repo)) + '" target="_blank" rel="noopener">' + esc(pickF(item, 'name')) + '</a>' +
         '</h3>' +
-        '<p class="project-card__summary">' + esc(loc(item, 'summary')) + '</p>' +
+        '<p class="project-card__summary">' + esc(pickF(item, 'summary')) + '</p>' +
         '<div class="project-card__tags">' + tags.join('') + '</div>' +
         '<div class="project-card__rule" aria-hidden="true"></div>' +
         '<div class="project-card__foot">' +
           '<div class="project-card__stats">' +
-            '<span class="project-card__stat"><span class="sr-only">Star</span>' + icon('star', 'icon--16') + formatCount(item.stars) + '</span>' +
-            '<span class="project-card__stat"><span class="sr-only">Fork</span>' + icon('git-fork', 'icon--16') + formatCount(item.forks) + '</span>' +
+            (stars ? '<span class="project-card__stat"><span class="sr-only">Star</span>' + icon('star', 'icon--16') + esc(stars) + '</span>' : '') +
+            (forks ? '<span class="project-card__stat"><span class="sr-only">Fork</span>' + icon('git-fork', 'icon--16') + esc(forks) + '</span>' : '') +
+            '<span class="project-card__stat project-card__license"><span class="sr-only">License</span>' + esc(license) + '</span>' +
           '</div>' +
           '<span class="project-card__go" aria-hidden="true">' + esc(t('viewSource')) + icon('arrow-right') + '</span>' +
         '</div>' +
@@ -545,23 +574,43 @@
   var projectGrid = $('#project-grid');
   var filterRow = $('#project-filters');
   var emptyState = $('#project-empty');
-  var projectData = null;
+  var projectItems = null;
   var currentFilter = 'all';
 
+  function catOf(p) { return p.category == null ? '' : String(p.category).trim(); }
+
+  /* 筛选按钮按项目里出现过的分类自动生成，顺序与项目列表中首次出现的顺序一致 */
+  function categories() {
+    var seen = {};
+    var out = [];
+    projectItems.forEach(function (p) {
+      var c = catOf(p);
+      if (!c || seen[c]) return;
+      seen[c] = true;
+      out.push({ id: c, label: c, label_en: p.category_en });
+    });
+    return out;
+  }
+
   function renderFilters() {
-    var cats = projectData.categories || [];
-    filterRow.innerHTML = cats.map(function (c) {
+    var cats = categories();
+    /* 只有一个分类时筛选没有意义，整行隐藏 */
+    filterRow.hidden = cats.length < 2;
+    if (filterRow.hidden) { filterRow.innerHTML = ''; currentFilter = 'all'; return; }
+    var all = [{ id: 'all', label: STR.zh.all, label_en: STR.en.all }].concat(cats);
+    if (!all.some(function (c) { return c.id === currentFilter; })) currentFilter = 'all';
+    filterRow.innerHTML = all.map(function (c) {
       var on = c.id === currentFilter;
       /* roving tabindex：整组只有选中项可 Tab 聚焦，组内用方向键切换（6.8 节） */
       return '<button class="chip" type="button" role="radio" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-filter="' + esc(c.id) + '">' +
         '<svg viewBox="0 0 24 24" class="icon chip__check" aria-hidden="true"><use href="#i-check"></use></svg>' +
-        esc(loc(c, 'label')) + '</button>';
+        esc(pickF(c, 'label')) + '</button>';
     }).join('');
   }
 
   function filteredItems() {
-    return (projectData.items || []).filter(function (p) {
-      return currentFilter === 'all' || p.category === currentFilter;
+    return projectItems.filter(function (p) {
+      return currentFilter === 'all' || catOf(p) === currentFilter;
     });
   }
 
@@ -598,9 +647,16 @@
   }
 
   function renderProjects() {
-    if (!projectData) return;
+    if (!projectItems) return;
     renderFilters();
     paintProjects(filteredItems());
+  }
+
+  function showProjectError() {
+    emptyState.classList.add('is-visible');
+    emptyState.setAttribute('data-error', '');
+    var text = $('.empty-state__text', emptyState);
+    if (text) text.textContent = t('loadFailed');
   }
 
   function initProjects() {
@@ -624,16 +680,15 @@
       next.focus();
       applyFilter(next.getAttribute('data-filter'));
     });
-    fetchJSON('data/projects.json').then(function (data) {
-      projectData = data;
-      renderProjects();
-    }).catch(function () {
-      if (!emptyState) return;
-      emptyState.classList.add('is-visible');
-      emptyState.setAttribute('data-error', '');
-      var text = $('.empty-state__text', emptyState);
-      if (text) text.textContent = t('loadFailed');
-    });
+    var data = window.SEATAR_PROJECTS;
+    if (!Array.isArray(data)) {
+      /* 多半是 data/projects.js 改出了格式错误，浏览器控制台会同时给出出错的行号 */
+      console.error('[SeaTar] data/projects.js 没有正确加载：请检查是否用了中文标点，以及每个项目的 } 后面是否有逗号。');
+      showProjectError();
+      return;
+    }
+    projectItems = data.filter(function (p) { return p && typeof p === 'object'; });
+    renderProjects();
   }
 
   /* ============================================================ 文章渲染 */
@@ -682,22 +737,46 @@
   /* ========================================================== 数据条渲染 */
   var statsData = null;
 
+  /* 把 data/stats.js 里的 value 拆成「前缀 + 数字 + 单位」：
+     '3.2k' → 3.2 与 k；'1,200' → 1200（保留千分位）；'500+' → 500 与 +。
+     拆不出数字的（如 '若干'）原样显示，不做动画 */
+  function parseStat(v) {
+    var s = String(v == null ? '' : v).trim();
+    var m = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(s);
+    if (!m) return { text: s };
+    var raw = m[2];
+    var num = Number(raw.replace(/,/g, ''));
+    if (isNaN(num)) return { text: s };
+    var dot = raw.indexOf('.');
+    return {
+      prefix: m[1],
+      num: num,
+      suffix: m[3].trim(),
+      decimals: dot < 0 ? 0 : Math.min(raw.length - dot - 1, 3),
+      sep: raw.indexOf(',') > -1
+    };
+  }
+
   function renderStats() {
     var card = $('#stats');
-    if (!card || !statsData) return;
-    var items = statsData.items || [];
-    if (!items.length) return;
-    card.innerHTML = items.map(function (s) {
-      var decimals = Math.min(Math.max(parseInt(s.decimals, 10) || 0, 0), 3);
-      var value = Number(s.value) || 0;
-      /* 动画未播放前先显示 0，进入视口后递增；已播放过（如切换语言）直接显示终值 */
-      var shown = statsAnimated || reduceMotion ? value.toFixed(decimals) : (0).toFixed(decimals);
+    if (!card || !statsData || !statsData.length) return;
+    card.innerHTML = statsData.map(function (s) {
+      var p = parseStat(s && s.value);
+      var num;
+      if (p.text != null) {
+        num = esc(p.text);
+      } else {
+        /* 动画未播放前先显示 0，进入视口后递增；已播放过（如切换语言）直接显示终值 */
+        var shown = statsAnimated || reduceMotion ? p.num : 0;
+        num = esc(p.prefix) +
+          '<span data-count="' + p.num + '" data-decimals="' + p.decimals + '" data-sep="' + (p.sep ? 1 : 0) + '">' +
+            fmtNum(shown, p.decimals, p.sep) +
+          '</span>' +
+          (p.suffix ? '<span class="stat__suffix">' + esc(p.suffix) + '</span>' : '');
+      }
       return '<div class="stat">' +
-        '<span class="stat__num">' +
-          '<span data-count="' + value + '" data-decimals="' + decimals + '">' + shown + '</span>' +
-          (s.suffix ? '<span class="stat__suffix">' + esc(s.suffix) + '</span>' : '') +
-        '</span>' +
-        '<span class="stat__label">' + esc(loc(s, 'label')) + '</span>' +
+        '<span class="stat__num">' + num + '</span>' +
+        '<span class="stat__label">' + esc(pickF(s, 'label')) + '</span>' +
       '</div>';
     }).join('');
     watchStats(card);
@@ -706,41 +785,63 @@
   function initStats() {
     var card = $('#stats');
     if (!card) return;
-    fetchJSON('data/stats.json').then(function (data) {
-      statsData = data;
-      (data.items || []).forEach(function (s) {
-        if (s.key === 'contributors' && Number(s.value)) CREW_TOTAL = Number(s.value);
-      });
+    var data = window.SEATAR_STATS;
+    if (Array.isArray(data) && data.length) {
+      statsData = data.filter(function (s) { return s && typeof s === 'object'; });
       renderStats();
-      renderCrew();
-    }).catch(function () {
-      /* JSON 失败时 HTML 中的静态数字仍然可用，照常播放一次递增 */
-      watchStats(card);
-    });
+      return;
+    }
+    console.error('[SeaTar] data/stats.js 没有正确加载：请检查是否用了中文标点，以及每行 } 后面是否有逗号。');
+    /* 数据文件出错时 HTML 中的静态数字仍然可用，照常播放一次递增 */
+    watchStats(card);
   }
 
   /* ========================================================== 贡献者渲染 */
-  /* CREW 里是占位用户名（同时是 assets/avatars/ 下的文件名）。换成真实 GitHub 用户名后，
-     把 CREW_PROFILE 改为 true，头像就会链接到各自的主页；占位期间统一链到组织页，
-     避免把访客带到碰巧同名的陌生账号 */
-  var CREW_PROFILE = false;
+  /* 数据在 data/crew.js。填了 github 用户名就用 GitHub 头像并链到个人主页；
+     头像加载失败（或两者都没填）时显示名字的第一个字 */
+  var GH_NAME = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+
+  function initial(name) {
+    var s = String(name || '?').trim();
+    /* Array.from 按字符拆分，避免把 emoji 等拆成半个 */
+    var ch = Array.from ? Array.from(s)[0] : s.charAt(0);
+    return (ch || '?').toUpperCase();
+  }
 
   function renderCrew() {
     var crew = $('#crew');
     if (!crew) return;
-    var shown = CREW.slice(0, 23);
-    var more = Math.max(CREW_TOTAL - shown.length, 0);
-    var out = shown.map(function (slug) {
-      var name = slug;
-      var href = CREW_PROFILE ? 'https://github.com/' + slug : 'https://github.com/Seatar-org';
-      return '<a class="avatar" href="' + esc(href) + '" target="_blank" rel="noopener" data-name="' + esc(name) + '">' +
-        '<img src="assets/avatars/' + esc(slug) + '.svg" alt="' + esc(t('avatarAlt')(name)) + '" width="64" height="64" loading="lazy">' +
-      '</a>';
+    var cfg = window.SEATAR_CREW;
+    if (!cfg || !Array.isArray(cfg.members)) {
+      console.error('[SeaTar] data/crew.js 没有正确加载：请检查是否用了中文标点，以及每行末尾是否有逗号。');
+      crew.innerHTML = '';
+      return;
+    }
+    var members = cfg.members.filter(function (m) { return m && typeof m === 'object' && (m.name || m.github); });
+    var total = Math.max(Number(cfg.total) || 0, members.length);
+    /* 需要「+N」格时少放一个头像，保证总数不超过 24 格 */
+    var needMore = total > Math.min(members.length, CREW_MAX);
+    var shown = members.slice(0, needMore ? CREW_MAX - 1 : CREW_MAX);
+    var more = total - shown.length;
+
+    var out = shown.map(function (m) {
+      var gh = GH_NAME.test(String(m.github || '')) ? String(m.github) : '';
+      var name = String(m.name || gh);
+      var src = m.avatar ? safeUrl(m.avatar) : (gh ? 'https://github.com/' + gh + '.png?size=128' : '');
+      var href = gh ? 'https://github.com/' + gh : (cfg.moreLink ? safeUrl(cfg.moreLink) : '');
+      var inner = '<span class="avatar__initial" aria-hidden="true">' + esc(initial(name)) + '</span>' +
+        (src ? '<img src="' + esc(src) + '" alt="' + esc(t('avatarAlt')(name)) + '" width="64" height="64" loading="lazy" onerror="this.remove()">' : '');
+      /* 统一用 aria-label 给出名字：图片加载失败被移除后，读屏仍能读到 */
+      var attrs = ' class="avatar" data-name="' + esc(name) + '" aria-label="' + esc(t('avatarAlt')(name)) + '"';
+      return href
+        ? '<a' + attrs + ' href="' + esc(href) + '" target="_blank" rel="noopener">' + inner + '</a>'
+        : '<span' + attrs + ' role="img">' + inner + '</span>';
     }).join('');
+
     if (more > 0) {
-      /* Seatar-org 是个人账号而非 GitHub 组织，没有 /orgs/…/people 页，链到主站仓库的贡献者统计 */
-      out += '<a class="avatar avatar--more" href="https://github.com/Seatar-org/SeaTar-Main_site/graphs/contributors" target="_blank" rel="noopener" aria-label="' +
-        esc(t('crewMore')(CREW_TOTAL)) + '">+' + more + '</a>';
+      var moreHref = cfg.moreLink ? safeUrl(cfg.moreLink) : 'https://github.com/Seatar-org';
+      out += '<a class="avatar avatar--more" href="' + esc(moreHref) + '" target="_blank" rel="noopener" aria-label="' +
+        esc(t('crewMore')(total)) + '">+' + more + '</a>';
     }
     crew.innerHTML = out;
   }

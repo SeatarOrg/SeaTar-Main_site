@@ -47,6 +47,10 @@
   } catch (e) {}
 })();
 </script>
+<!-- 页面内容数据：改这三个文件即可更新数据条、开源项目、同船的人（必须在 main.js 之前） -->
+<script src="data/stats.js" defer></script>
+<script src="data/projects.js" defer></script>
+<script src="data/crew.js" defer></script>
 <script src="js/main.js" defer></script>
 
 <script type="application/ld+json">
@@ -112,7 +116,7 @@
   <!-- 提示条（6.18 节） -->
   <div class="notice" id="notice">
     <div class="notice__inner">
-      <span data-i18n-html="notice.text">本站内容以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="noopener">CC BY 4.0</a> 协议共享</span>
+      <span data-i18n-html="notice.text">本站以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="noopener">CC BY 4.0</a> 协议共享</span>
     </div>
     <button class="icon-btn icon-btn--sm notice__close" type="button" id="notice-close" aria-label="关闭提示条" data-i18n-attr="aria-label:notice.close">
       <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg>
@@ -193,7 +197,7 @@
           <svg viewBox="0 0 24 24" class="icon icon--16" style="color:var(--amber-400)" aria-hidden="true"><use href="#i-star-4"></use></svg>
           <span data-i18n="hero.eyebrow">公益 · 开源 · 毫无保留</span>
         </span>
-        <h1 class="t-display hero__title" data-i18n-html="hero.title">让技术像海一样，<br><span class="hero__accent">渡</span>到每个需要它的人</h1>
+        <h1 class="t-display hero__title" data-i18n-html="hero.title">让技术像<span class="hero__accent">海</span>一样，<br><span class="hero__accent">渡</span>到每个需要它的人</h1>
         <p class="t-lead hero__lead" data-i18n="hero.lead">海渡 SeaTar 是一个公益技术组织。我们开源全部项目，公开全部过程，把经验毫无保留地分享出来。</p>
         <div class="hero__actions">
           <a class="btn btn--lg btn--accent" href="#join">
@@ -208,7 +212,7 @@
             <a href="https://github.com/Seatar-org" target="_blank" rel="noopener">github.com/Seatar-org</a>
           </span>
           <span class="hero__meta-divider" aria-hidden="true"></span>
-          <span data-i18n="hero.license">MIT / CC BY 4.0 开源协议</span>
+          <span data-i18n="hero.license">项目以 GPLv3 开源 · 本站以 CC BY 4.0 共享</span>
         </div>
       </div>
 
@@ -269,7 +273,7 @@
         <article class="value-card reveal" style="--reveal-delay:0">
           <span class="value-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span>
           <h3 class="t-h3 value-card__title" data-i18n="about.v1.title">完全开源</h3>
-          <p class="value-card__text" data-i18n="about.v1.text">所有代码、设计稿、文档均以开源协议发布。你看到的就是全部，没有隐藏的内核版本。</p>
+          <p class="value-card__text" data-i18n="about.v1.text">所有项目以 GPLv3 协议开源，设计稿和文档一并公开。你看到的就是全部，没有隐藏的内核版本。</p>
         </article>
         <article class="value-card reveal" style="--reveal-delay:1">
           <span class="value-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-lighthouse"></use></svg></span>
@@ -554,14 +558,14 @@
             <li><a href="#about" data-i18n="footer.c3.l1">我们的使命</a></li>
             <li><a href="mailto:hello@seatar.org" data-i18n="footer.c3.l2">联系我们</a></li>
             <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/tree/main/assets/brand" target="_blank" rel="noopener" data-i18n="footer.c3.l3">品牌资源</a></li>
-            <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.c3.l4">开源协议</a></li>
+            <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.c3.l4">本站协议</a></li>
           </ul>
         </div>
       </nav>
     </div>
 
     <div class="footer__bottom">
-      <p data-i18n="footer.copy">© 2026 海渡 SeaTar · 代码以 MIT 协议开源，内容以 CC BY 4.0 协议共享</p>
+      <p data-i18n="footer.copy">© 2026 海渡 SeaTar · 本站以 CC BY 4.0 协议共享，组织项目以 GPLv3 协议开源</p>
       <p data-i18n-html="footer.host">用 GitHub Pages 托管 · <a href="https://github.com/Seatar-org/SeaTar-Main_site/edit/main/index.html" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></p>
     </div>
   </div>
