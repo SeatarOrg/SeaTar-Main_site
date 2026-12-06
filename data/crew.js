@@ -28,39 +28,14 @@ window.SEATAR_CREW = {
 
   /* 贡献者总人数。写 0 表示就按下面列出的成员数计算。
      建议和 data/stats.js 里「贡献者」的数字保持一致 */
-  total: 86,
+  total: 1,
 
   /* 点「+N」时跳转的地址 */
-  moreLink: 'https://github.com/Seatar-org/SeaTar-Main_site/graphs/contributors',
+  moreLink: 'https://github.com/orgs/SeatarOrg/people',
 
   /* 成员列表。下面是示例成员（头像为本地占位图），请换成真实成员 */
   members: [
-    { name: '林海',     avatar: 'assets/avatars/lin-hai.svg' },
-    { name: '陈渡',     avatar: 'assets/avatars/chen-du.svg' },
-    { name: '周野',     avatar: 'assets/avatars/zhou-ye.svg' },
-    { name: '吴星',     avatar: 'assets/avatars/wu-xing.svg' },
-    { name: 'Yuki T.',  avatar: 'assets/avatars/yuki-t.svg' },
-    { name: '黄山',     avatar: 'assets/avatars/huang-shan.svg' },
-    { name: '赵岚',     avatar: 'assets/avatars/zhao-lan.svg' },
-    { name: 'Sora K.',  avatar: 'assets/avatars/sora-k.svg' },
-    { name: '刘川',     avatar: 'assets/avatars/liu-chuan.svg' },
-    { name: '郑墨',     avatar: 'assets/avatars/zheng-mo.svg' },
-    { name: '何青',     avatar: 'assets/avatars/he-qing.svg' },
-    { name: 'Mira P.',  avatar: 'assets/avatars/mira-p.svg' },
-    { name: '孙羽',     avatar: 'assets/avatars/sun-yu.svg' },
-    { name: '唐帆',     avatar: 'assets/avatars/tang-fan.svg' },
-    { name: 'Elias R.', avatar: 'assets/avatars/elias-r.svg' },
-    { name: '冯雅',     avatar: 'assets/avatars/feng-ya.svg' },
-    { name: '许宁',     avatar: 'assets/avatars/xu-ning.svg' },
-    { name: 'Rana D.',  avatar: 'assets/avatars/rana-d.svg' },
-    { name: '曹明',     avatar: 'assets/avatars/cao-ming.svg' },
-    { name: '邓溪',     avatar: 'assets/avatars/deng-xi.svg' },
-    { name: 'Kai W.',   avatar: 'assets/avatars/kai-w.svg' },
-    { name: '谢远',     avatar: 'assets/avatars/xie-yuan.svg' },
-    { name: '韩波',     avatar: 'assets/avatars/han-bo.svg' },
-
-    // 真实成员的写法（去掉这一行开头的 // 就会生效）：
-    // { name: '海渡 SeaTar', github: 'Seatar-org' },
-  ],
+      { name: 'ElevenShoe', github: '24570142158' },
+  ]
 
 };
