@@ -17,8 +17,8 @@
    ========================================================================== */
 
 window.SEATAR_STATS = [
-  { value: '12',   label: '开源项目',  label_en: 'Open-source projects' },
-  { value: '86',   label: '贡献者',    label_en: 'Contributors' },
-  { value: '140',  label: '技术文章',  label_en: 'Technical articles' },
-  { value: '3.2k', label: '累计 Star', label_en: 'GitHub stars' },
+  { value: '2',   label: '开源项目',  label_en: 'Open-source projects' },
+  { value: '1',   label: '贡献者',    label_en: 'Contributors' },
+  { value: '0',  label: '技术文章',  label_en: 'Technical articles' },
+  { value: '0k', label: '累计 Star', label_en: 'GitHub stars' },
 ];
