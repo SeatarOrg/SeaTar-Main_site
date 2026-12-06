@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海渡 SeaTar · 1:1 图形标导出</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 24px 48px;
+    background: #F3F9FD;
+    color: #0E1A26;
+    font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 26px; }
+  .lead { margin: 8px 0 0; color: #4A5868; font-size: 15px; max-width: 680px; }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+    margin: 24px 0; padding: 16px 20px;
+    background: #fff; border: 1px solid #D5DDE6; border-radius: 16px;
+  }
+  .bar label { font-size: 14px; color: #4A5868; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .bar strong { font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid #D5DDE6; border-radius: 16px; padding: 16px; }
+  .preview {
+    aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+    display: grid; place-items: center;
+    /* 透明底预览用棋盘格 */
+    background: conic-gradient(#EDF1F5 25%, #fff 0 50%, #EDF1F5 0 75%, #fff 0) 0 0 / 16px 16px;
+  }
+  .preview img { width: 100%; height: 100%; display: block; }
+  .name { margin: 12px 0 0; font-weight: 600; font-size: 15px; }
+  .file { margin: 2px 0 0; font-size: 12px; color: #637285; word-break: break-all; }
+  .use { margin: 6px 0 12px; font-size: 13px; color: #4A5868; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font: inherit; font-size: 13px; font-weight: 600;
+    height: 32px; padding: 0 12px; border-radius: 10px; cursor: pointer;
+    border: 1.5px solid #1E5A8C; background: transparent; color: #1E5A8C;
+    transition: background-color 160ms, color 160ms;
+  }
+  button:hover { background: #E3F1FB; }
+  button:focus-visible { outline: 2px solid #2878B8; outline-offset: 2px; }
+  .primary { background: #1E5A8C; color: #fff; height: 40px; padding: 0 18px; font-size: 15px; }
+  .primary:hover { background: #164066; color: #fff; }
+  .note { margin-top: 28px; font-size: 13px; color: #4A5868; }
+  .note code { background: #EDF1F5; padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+  #status { font-size: 13px; color: #157A53; min-height: 1.6em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>海渡 SeaTar · 1:1 图形标</h1>
+  <p class="lead">四种底色的正方形图形标。点尺寸按钮下载单张 PNG，或用下方「全部下载」一次导出勾选的尺寸。PNG 在你的浏览器里由矢量图实时渲染，边缘清晰，不依赖网络。</p>
+
+  <div class="bar">
+    <strong>批量尺寸</strong>
+    <span id="size-checks"></span>
+    <button class="primary" type="button" id="all">全部下载</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">
+    同目录下有对应的 SVG 源文件（<code>seatar-mark-square*.svg</code>），矢量格式可任意缩放。
+    四周统一留白 10%：GitHub、微信等平台会把头像裁成圆形，图形标的圆环正好落在裁切圈内，不会被切到。
+    图形标内部几何与 <code>assets/brand/logo-mark.svg</code> 完全一致，描边 2/60（约为边长的 3.3%）。
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 图形标几何，与 assets/brand/logo-mark.svg 一致；viewBox 外扩 6 单位作为留白 */
+  function svg(bg, stroke) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 60 60" width="1024" height="1024">' +
+      (bg ? '<rect x="-6" y="-6" width="60" height="60" fill="' + bg + '"/>' : '') +
+      '<g fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linecap="round">' +
+        '<circle cx="24" cy="24" r="21"/>' +
+        '<path d="M7.4,27.4q4.15,-2.9 8.3,0t8.3,0t8.3,0t8.3,0"/>' +
+        '<path d="M9.4,33.2q3.65,-2.7 7.3,0t7.3,0t7.3,0t7.3,0"/>' +
+        '<path d="M13,38.8q2.75,-2.4 5.5,0t5.5,0t5.5,0t5.5,0"/>' +
+        '<path d="M11.8,40.2 Q14.6,29.4 29.0,18.4" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<path fill="#F5A524" d="M32.4,10.3C33.12,13.53 33.48,13.88 36.7,14.6C33.48,15.32 33.12,15.68 32.4,18.9C31.68,15.68 31.33,15.32 28.1,14.6C31.33,13.88 31.68,13.53 32.4,10.3Z"/>' +
+    '</svg>';
+  }
+
+  var VARIANTS = [
+    { id: 'square',       name: '透明底 · 标准色', bg: null,      stroke: '#1E5A8C', use: '叠放在浅色背景上、文档插图' },
+    { id: 'square-white', name: '白底 · 标准色',   bg: '#FFFFFF', stroke: '#1E5A8C', use: '社交平台头像、浅色场合' },
+    { id: 'square-sea',   name: '海蓝底 · 反白',   bg: '#1E5A8C', stroke: '#FFFFFF', use: 'App 图标、GitHub 头像（推荐）' },
+    { id: 'square-deep',  name: '深海底 · 反白',   bg: '#0A1F33', stroke: '#FFFFFF', use: '深色主题、海报角标' }
+  ];
+  var SIZES = [180, 256, 400, 512, 1024];
+  var BATCH_DEFAULT = [512, 1024];
+
+  function dataUrl(v) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg(v.bg, v.stroke));
+  }
+
+  function fileName(v, size) { return 'seatar-mark-' + v.id + '-' + size + '.png'; }
+
+  /* SVG → <img> → canvas → PNG。data: URL 的 SVG 不会污染画布，可以直接导出 */
+  function renderPng(v, size) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        var ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, size, size);
+        c.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('toBlob failed')); }, 'image/png');
+      };
+      img.onerror = function () { reject(new Error('SVG load failed')); };
+      img.src = dataUrl(v);
+    });
+  }
+
+  function save(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  var status = document.getElementById('status');
+  function say(msg, bad) { status.textContent = msg; status.style.color = bad ? '#C43D3D' : '#157A53'; }
+
+  function download(v, size) {
+    return renderPng(v, size).then(function (blob) {
+      save(blob, fileName(v, size));
+    });
+  }
+
+  /* 卡片 */
+  var grid = document.getElementById('grid');
+  VARIANTS.forEach(function (v) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="preview"><img alt="' + v.name + ' 预览" src="' + dataUrl(v) + '"></div>' +
+      '<p class="name">' + v.name + '</p>' +
+      '<p class="file">seatar-mark-' + v.id + '.svg</p>' +
+      '<p class="use">' + v.use + '</p>' +
+      '<div class="sizes"></div>';
+    var box = card.querySelector('.sizes');
+    SIZES.forEach(function (size) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = size + ' px';
+      b.setAttribute('aria-label', '下载 ' + v.name + ' ' + size + '×' + size + ' PNG');
+      b.addEventListener('click', function () {
+        download(v, size)
+          .then(function () { say('已下载 ' + fileName(v, size)); })
+          .catch(function () { say('导出失败，请换用 Chrome、Edge 或 Firefox 重试', true); });
+      });
+      box.appendChild(b);
+    });
+    grid.appendChild(card);
+  });
+
+  /* 批量 */
+  var checks = document.getElementById('size-checks');
+  SIZES.forEach(function (size) {
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="checkbox" value="' + size + '"' + (BATCH_DEFAULT.indexOf(size) > -1 ? ' checked' : '') + '> ' + size;
+    checks.appendChild(l);
+    checks.appendChild(document.createTextNode(' '));
+  });
+
+  document.getElementById('all').addEventListener('click', function () {
+    var sizes = Array.prototype.slice.call(checks.querySelectorAll('input:checked')).map(function (i) { return +i.value; });
+    if (!sizes.length) { say('请至少勾选一个尺寸', true); return; }
+    var jobs = [];
+    VARIANTS.forEach(function (v) { sizes.forEach(function (s) { jobs.push([v, s]); }); });
+    var done = 0;
+    /* 逐个下载并间隔 250ms，避免浏览器拦截连续下载 */
+    (function next() {
+      if (!jobs.length) { say('已下载 ' + done + ' 个文件'); return; }
+      var j = jobs.shift();
+      download(j[0], j[1]).then(function () {
+        done++; say('正在导出… ' + done);
+        setTimeout(next, 250);
+      }).catch(function () { say('导出失败，请换用 Chrome、Edge 或 Firefox 重试', true); });
+    })();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">海渡 SeaTar · 让技术像海一样，渡到每个需要它的人</title>
+<meta name="description" content="海渡 SeaTar 是一个公益技术组织。我们开源全部项目，公开全部过程，把经验毫无保留地分享出来。" data-i18n-attr="content:meta.desc">
+<link rel="alternate" hreflang="zh-CN" href="https://www.seatar.org/">
+<link rel="alternate" hreflang="en" href="https://www.seatar.org/?lang=en">
+<meta name="theme-color" content="#0A1F33">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://www.seatar.org/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="海渡 SeaTar">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="海渡 SeaTar · 让技术像海一样，渡到每个需要它的人">
+<meta property="og:description" content="公益技术组织。开源全部项目，公开全部过程，把经验毫无保留地分享出来。">
+<meta property="og:url" content="https://www.seatar.org/">
+<meta property="og:image" content="https://www.seatar.org/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="海渡 SeaTar · 让技术像海一样，渡到每个需要它的人">
+<meta name="twitter:description" content="公益技术组织。开源全部项目，公开全部过程，把经验毫无保留地分享出来。">
+<meta name="twitter:image" content="https://www.seatar.org/assets/og-image.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/main.css">
+
+<!-- 已选英文时先隐藏页面，词典加载完再显示，避免中文闪一下；1.5s 兜底 -->
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.replace('no-js', 'js');
+  try {
+    var m = /[?&]lang=(en|zh)\b/.exec(location.search);
+    var l = m ? m[1] : localStorage.getItem('seatar.lang');
+    if (l === 'en') {
+      d.classList.add('lang-pending');
+      setTimeout(function () { d.classList.remove('lang-pending'); }, 1500);
+    }
+  } catch (e) {}
+})();
+</script>
+<script src="js/main.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "海渡 SeaTar",
+  "alternateName": "SeaTar",
+  "url": "https://www.seatar.org/",
+  "logo": "https://www.seatar.org/assets/brand/logo-horizontal.svg",
+  "description": "公益技术组织。开源全部项目，公开全部过程，把经验毫无保留地分享出来。",
+  "email": "hello@seatar.org",
+  "sameAs": ["https://github.com/Seatar-org"]
+}
+</script>
+</head>
+
+<body class="has-notice">
+<!-- 图标雪碧图：UI 图标取自 Lucide（ISC），品牌图标按规范 7.2 节自绘 -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17.5 6.5 8.9 15.1"/>
+  <path d="M9.2 6.5h8.3v8.3"/>
+  <path d="M4.4 18.6q1.35-1.7 2.7-.1t2.7-.1"/></symbol>
+<symbol id="i-star-4" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12,2.4C13.61,9.6 14.4,10.39 21.6,12C14.4,13.61 13.61,14.4 12,21.6C10.39,14.4 9.6,13.61 2.4,12C9.6,10.39 10.39,9.6 12,2.4Z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.2,7.2q3.27,-4.2 6.53,0t6.53,0t6.53,0"/>
+  <path d="M2.2,12q3.27,-4.2 6.53,0t6.53,0t6.53,0"/>
+  <path d="M2.2,16.8q3.27,-4.2 6.53,0t6.53,0t6.53,0"/></symbol>
+<symbol id="i-ferry" viewBox="0 0 24 24"><path d="M3.2 15c1.2 3.3 4.5 5.4 8.8 5.4s7.6-2.1 8.8-5.4"/>
+  <path d="M12 15.4V3.6"/>
+  <path d="M12.9 5.2 19 14.6h-6.1z"/></symbol>
+<symbol id="i-lighthouse" viewBox="0 0 24 24"><path d="M7.9 20.7 10.1 8.9h3.8l2.2 11.8"/>
+  <path d="M6.9 20.7h10.2"/>
+  <path d="M9.9 8.9V6.3h4.2v2.6"/>
+  <path d="M10 6.3h4"/>
+  <path d="M12 6.3V4.9"/>
+  <path d="M9.3 5.1 5.4 3.6"/>
+  <path d="M14.7 5.1 18.6 3.6"/>
+  <path d="M9.4 14.2h5.2"/>
+  <path d="M8.7 17.4h6.6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+<symbol id="i-rss" viewBox="0 0 24 24"><path d="M4 11a9 9 0 0 1 9 9" /> <path d="M4 4a16 16 0 0 1 16 16" /> <circle cx="5" cy="19" r="1" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+<symbol id="i-git-fork" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <circle cx="18" cy="6" r="3" /> <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" /> <path d="M12 12v3" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6" /> <polyline points="8 6 2 12 8 18" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+<symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" /> <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" /> <path d="m2.3 2.3 7.286 7.286" /> <circle cx="11" cy="11" r="2" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+<symbol id="i-anchor" viewBox="0 0 24 24"><path d="M12 22V8" /> <path d="M5 12H2a10 10 0 0 0 20 0h-3" /> <circle cx="12" cy="5" r="3" /></symbol>
+</svg>
+
+<a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+
+<!-- ===================== 吸顶导航 ===================== -->
+<div class="topbar" id="topbar">
+  <!-- 提示条（6.18 节） -->
+  <div class="notice" id="notice">
+    <div class="notice__inner">
+      <span data-i18n-html="notice.text">本站内容以 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="noopener">CC BY 4.0</a> 协议共享</span>
+    </div>
+    <button class="icon-btn icon-btn--sm notice__close" type="button" id="notice-close" aria-label="关闭提示条" data-i18n-attr="aria-label:notice.close">
+      <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="nav__logo" href="#top" aria-label="海渡 SeaTar 首页" data-i18n-attr="aria-label:nav.home">
+        <img class="nav__logo-img nav__logo-img--white" src="assets/brand/logo-horizontal-white.svg" alt="海渡 SeaTar" width="161" height="48">
+        <img class="nav__logo-img nav__logo-img--std" src="assets/brand/logo-horizontal.svg" alt="海渡 SeaTar" width="161" height="48">
+      </a>
+
+      <nav class="nav__links" aria-label="主导航" data-i18n-attr="aria-label:nav.label">
+        <a class="nav__link" href="#about" data-i18n="nav.about">关于</a>
+        <a class="nav__link" href="#projects" data-i18n="nav.projects">项目</a>
+        <a class="nav__link" href="#learn" data-i18n="nav.learn">分享</a>
+        <a class="nav__link" href="#join" data-i18n="nav.join">参与</a>
+        <a class="nav__link" href="#community" data-i18n="nav.community">社区</a>
+      </nav>
+
+      <div class="nav__tools nav__spacer">
+        <div class="lang" role="group" aria-label="语言切换" data-lang="zh" data-i18n-attr="aria-label:lang.label">
+          <button class="lang__btn" type="button" aria-pressed="true" data-lang-value="zh" lang="zh-CN" aria-label="中文">中</button>
+          <button class="lang__btn" type="button" aria-pressed="false" data-lang-value="en" lang="en" aria-label="English">EN</button>
+        </div>
+        <a class="icon-btn" href="https://github.com/Seatar-org" target="_blank" rel="noopener" aria-label="SeaTar 的 GitHub（新窗口打开）" data-i18n-attr="aria-label:nav.github" data-tip="GitHub">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+        </a>
+        <a class="btn btn--md btn--accent nav__cta" href="#join" data-i18n="cta.join">加入我们</a>
+        <button class="burger" type="button" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer" aria-haspopup="dialog">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- 移动端抽屉（6.11 节） -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="站点导航" data-i18n-attr="aria-label:drawer.label">
+    <!-- 与导航栏中的菜单按钮同位置，打开后由三条线变为 ×（6.11 节） -->
+    <button class="burger burger--x drawer__close" type="button" data-drawer-close aria-label="关闭菜单" data-i18n-attr="aria-label:drawer.close">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="drawer__nav" aria-label="手机端导航" data-i18n-attr="aria-label:drawer.nav">
+      <a class="drawer__link" href="#about" data-i18n="nav.about">关于</a>
+      <a class="drawer__link" href="#projects" data-i18n="nav.projects">项目</a>
+      <a class="drawer__link" href="#learn" data-i18n="nav.learn">分享</a>
+      <a class="drawer__link" href="#join" data-i18n="nav.join">参与</a>
+      <a class="drawer__link" href="#community" data-i18n="nav.community">社区</a>
+    </nav>
+    <div class="drawer__foot">
+      <div class="lang" role="group" aria-label="语言切换" data-lang="zh" data-i18n-attr="aria-label:lang.label">
+        <button class="lang__btn" type="button" aria-pressed="true" data-lang-value="zh" lang="zh-CN" aria-label="中文">中</button>
+        <button class="lang__btn" type="button" aria-pressed="false" data-lang-value="en" lang="en" aria-label="English">EN</button>
+      </div>
+      <a class="btn btn--lg btn--accent" href="#join" data-i18n="cta.join">加入我们</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <!-- ===================== 首屏 ===================== -->
+  <section class="hero" id="top">
+    <div class="hero__sky" aria-hidden="true"></div>
+    <div class="hero__stars" aria-hidden="true">
+      <span class="hero__star hero__star--a"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2.4C13.61,9.6 14.4,10.39 21.6,12C14.4,13.61 13.61,14.4 12,21.6C10.39,14.4 9.6,13.61 2.4,12C9.6,10.39 10.39,9.6 12,2.4Z"/></svg></span>
+      <span class="hero__star hero__star--b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2.4C13.61,9.6 14.4,10.39 21.6,12C14.4,13.61 13.61,14.4 12,21.6C10.39,14.4 9.6,13.61 2.4,12C9.6,10.39 10.39,9.6 12,2.4Z"/></svg></span>
+      <span class="hero__star hero__star--c"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2.4C13.61,9.6 14.4,10.39 21.6,12C14.4,13.61 13.61,14.4 12,21.6C10.39,14.4 9.6,13.61 2.4,12C9.6,10.39 10.39,9.6 12,2.4Z"/></svg></span>
+      <span class="hero__star hero__star--d"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2.4C13.61,9.6 14.4,10.39 21.6,12C14.4,13.61 13.61,14.4 12,21.6C10.39,14.4 9.6,13.61 2.4,12C9.6,10.39 10.39,9.6 12,2.4Z"/></svg></span>
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="tag tag--dark hero__eyebrow">
+          <svg viewBox="0 0 24 24" class="icon icon--16" style="color:var(--amber-400)" aria-hidden="true"><use href="#i-star-4"></use></svg>
+          <span data-i18n="hero.eyebrow">公益 · 开源 · 毫无保留</span>
+        </span>
+        <h1 class="t-display hero__title" data-i18n-html="hero.title">让技术像海一样，<br><span class="hero__accent">渡</span>到每个需要它的人</h1>
+        <p class="t-lead hero__lead" data-i18n="hero.lead">海渡 SeaTar 是一个公益技术组织。我们开源全部项目，公开全部过程，把经验毫无保留地分享出来。</p>
+        <div class="hero__actions">
+          <a class="btn btn--lg btn--accent" href="#join">
+            <span data-i18n="cta.join">加入我们</span>
+            <svg viewBox="0 0 24 24" class="icon i-arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="btn btn--lg btn--ghost" href="#projects" data-i18n="hero.browse">浏览项目</a>
+        </div>
+        <div class="hero__meta">
+          <span class="hero__meta-item">
+            <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-github"></use></svg>
+            <a href="https://github.com/Seatar-org" target="_blank" rel="noopener">github.com/Seatar-org</a>
+          </span>
+          <span class="hero__meta-divider" aria-hidden="true"></span>
+          <span data-i18n="hero.license">MIT / CC BY 4.0 开源协议</span>
+        </div>
+      </div>
+
+      <div class="hero__deco" aria-hidden="true">
+        <svg viewBox="0 0 420 420" fill="none" focusable="false">
+          <circle cx="210" cy="210" r="208" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <circle cx="210" cy="210" r="160" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <circle cx="210" cy="210" r="100" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <path d="M28 392C70 330 104 268 156 234C182 217 198 213 210 210" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+          <circle cx="152" cy="236" r="2.5" fill="rgba(255,255,255,0.5)"/>
+          <path fill="#F5A524" d="M210,178C215.36,201.9 218.1,204.64 242,210C218.1,215.36 215.36,218.1 210,242C204.64,218.1 201.9,215.36 178,210C201.9,204.64 204.64,201.9 210,178Z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+        <path class="wave__back" d="M-600,40 q120,-60 240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 L2040,80 L-600,80 Z"/>
+        <path class="wave__front" d="M0,40 q120,-60 240,0 t240,0 t240,0 t240,0 t240,0 t240,0 L1440,80 L0,80 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== 数据条 ===================== -->
+  <section class="stats-band" aria-label="组织规模" data-i18n-attr="aria-label:stats.label">
+    <div class="container">
+      <div class="stats-card" id="stats" data-stats>
+        <div class="stat">
+          <span class="stat__num"><span data-count="12">12</span></span>
+          <span class="stat__label" data-i18n="stats.projects">开源项目</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span data-count="86">86</span></span>
+          <span class="stat__label" data-i18n="stats.contributors">贡献者</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span data-count="140">140</span></span>
+          <span class="stat__label" data-i18n="stats.posts">技术文章</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num"><span data-count="3.2" data-decimals="1">3.2</span><span class="stat__suffix">k</span></span>
+          <span class="stat__label" data-i18n="stats.stars">累计 Star</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 关于我们 ===================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="t-overline">Our Mission</span>
+        <h2 class="t-h2 section-head__title" data-i18n="about.title">我们为什么做海渡</h2>
+        <p class="t-lead section-head__lead" data-i18n="about.lead">技术知识像海一样广阔，却常常卡在几个人的硬盘里。海渡想做的，是把它摆渡到需要它的人手里，不收门票，也不藏后手。</p>
+      </div>
+
+      <div class="value-grid section-body">
+        <article class="value-card reveal" style="--reveal-delay:0">
+          <span class="value-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span>
+          <h3 class="t-h3 value-card__title" data-i18n="about.v1.title">完全开源</h3>
+          <p class="value-card__text" data-i18n="about.v1.text">所有代码、设计稿、文档均以开源协议发布。你看到的就是全部，没有隐藏的内核版本。</p>
+        </article>
+        <article class="value-card reveal" style="--reveal-delay:1">
+          <span class="value-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-lighthouse"></use></svg></span>
+          <h3 class="t-h3 value-card__title" data-i18n="about.v2.title">毫无保留</h3>
+          <p class="value-card__text" data-i18n="about.v2.text">踩过的坑、推翻的方案、做决策的理由，一并写进文档。过程比结论更值得分享。</p>
+        </article>
+        <article class="value-card reveal" style="--reveal-delay:2">
+          <span class="value-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-ferry"></use></svg></span>
+          <h3 class="t-h3 value-card__title" data-i18n="about.v3.title">公益优先</h3>
+          <p class="value-card__text" data-i18n="about.v3.text">项目服务公益场景，不以盈利为目的。只要能让一件事变简单，我们就愿意做下去。</p>
+        </article>
+      </div>
+
+      <figure class="quote-block reveal">
+        <svg class="quote-block__mark quote-block__mark--open" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M13.2 6.8v6.1c-2.9.4-4.3 2-4.4 4.8h4.4V28H3V17.6c0-6.4 3.4-10 10.2-10.8Zm16 0v6.1c-2.9.4-4.3 2-4.4 4.8h4.4V28H19V17.6c0-6.4 3.4-10 10.2-10.8Z"/></svg>
+        <svg class="quote-block__mark quote-block__mark--close" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M13.2 6.8v6.1c-2.9.4-4.3 2-4.4 4.8h4.4V28H3V17.6c0-6.4 3.4-10 10.2-10.8Zm16 0v6.1c-2.9.4-4.3 2-4.4 4.8h4.4V28H19V17.6c0-6.4 3.4-10 10.2-10.8Z" transform="rotate(180 16 16)"/></svg>
+        <blockquote class="quote-block__text" data-i18n="about.quote">把学到的东西原样交出去，是我们对「学会」这件事唯一的证明。</blockquote>
+        <figcaption class="quote-block__cite" data-i18n="about.cite">—— 海渡 SeaTar 全体成员</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 开源项目 ===================== -->
+  <section class="section section--alt" id="projects">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div>
+          <span class="t-overline">Open Projects</span>
+          <h2 class="t-h2 section-head__title" data-i18n="projects.title">我们正在开源的东西</h2>
+        </div>
+        <a class="text-btn section-head-row__aside" href="https://github.com/Seatar-org" target="_blank" rel="noopener">
+          <span data-i18n="projects.all">查看全部项目</span>
+          <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+      <p class="t-lead section-head__lead section-head-row__lead" data-i18n="projects.lead">工具、手册、公益应用。每个项目都从真实需求长出来，都在等一个愿意接手的人。</p>
+
+      <div class="projects-filter reveal" style="margin-top:var(--space-6)">
+        <div class="chip-row" id="project-filters" role="radiogroup" aria-label="按分类筛选项目" data-i18n-attr="aria-label:projects.filter"></div>
+      </div>
+
+      <div class="projects-grid-wrap reveal">
+        <div class="project-grid" id="project-grid"></div>
+        <div class="empty-state" id="project-empty">
+          <svg class="empty-state__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ferry"></use></svg>
+          <p class="empty-state__text" data-i18n="projects.empty">这片海域暂时还没有项目</p>
+          <a class="btn btn--md btn--secondary" href="https://github.com/Seatar-org/SeaTar-Main_site/issues/new" target="_blank" rel="noopener" data-i18n="projects.propose">提议一个项目</a>
+        </div>
+        <noscript>
+          <p class="empty-state__text" style="text-align:center">项目列表需要启用 JavaScript 才能加载，也可以直接访问 github.com/Seatar-org 查看。</p>
+        </noscript>
+      </div>
+
+      <div class="section-head-row__aside--mobile">
+        <a class="text-btn" href="https://github.com/Seatar-org" target="_blank" rel="noopener">
+          <span data-i18n="projects.all">查看全部项目</span>
+          <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 技术分享 ===================== -->
+  <section class="section" id="learn">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div>
+          <span class="t-overline">Open Knowledge</span>
+          <h2 class="t-h2 section-head__title" data-i18n="learn.title">毫无保留的技术分享</h2>
+        </div>
+        <a class="text-btn section-head-row__aside" href="https://github.com/Seatar-org/blog" target="_blank" rel="noopener">
+          <span data-i18n="learn.all">全部文章</span>
+          <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </a>
+      </div>
+      <p class="t-lead section-head__lead section-head-row__lead" data-i18n="learn.lead">写我们真正做过的事：选型的过程、失败的尝试、最后跑通的那一版。</p>
+
+      <div class="learn-grid section-body">
+        <a class="featured-card reveal" id="featured-post" href="https://github.com/Seatar-org/blog" target="_blank" rel="noopener">
+          <div class="featured-card__cover">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-lighthouse"></use></svg>
+          </div>
+          <div class="featured-card__body">
+            <span class="t-overline" data-i18n="learn.fb.cat">工程实践</span>
+            <h3 class="featured-card__title" data-i18n="learn.fb.title">不引入框架，也能把静态站点做到 Lighthouse 100 分</h3>
+            <p class="featured-card__excerpt" data-i18n="learn.fb.excerpt">我们把官网的 HTML、CSS、JS 全部拆开称重：哪些字节是必要的，哪些是自己的历史包袱。</p>
+            <p class="article-card__meta" data-i18n="learn.fb.meta">2026-11-28 · 阅读 14 分钟</p>
+          </div>
+        </a>
+
+        <div class="article-list reveal" id="post-list" style="--reveal-delay:1"></div>
+      </div>
+
+      <div class="learn-code reveal">
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__lang">Bash</span>
+            <button class="code__copy" type="button" data-copy>
+              <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <span data-copy-label>复制</span>
+            </button>
+          </div>
+          <pre><code><span class="tok-c">$</span> <span class="tok-f">git</span> clone <span class="tok-s">https://github.com/Seatar-org/SeaTar-Main_site.git</span>
+<span class="tok-c">$</span> <span class="tok-f">cd</span> SeaTar-Main_site
+<span class="tok-c">$</span> <span class="tok-f">python</span> -m http.server <span class="tok-n">8000</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 如何参与 ===================== -->
+  <section class="section section--alt" id="join">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="t-overline">Get on Board</span>
+        <h2 class="t-h2 section-head__title" data-i18n="join.title">登船只需四步</h2>
+        <p class="t-lead section-head__lead" data-i18n="join.lead">不需要你已经是专家。会写代码、会翻译、会做图，甚至只是愿意试用并告诉我们哪里不好用，都算数。</p>
+      </div>
+
+      <ol class="steps section-body" role="list">
+        <li class="step reveal" style="--reveal-delay:0">
+          <span class="step__num" aria-hidden="true">1</span>
+          <div class="step__body">
+            <h3 class="t-h3 step__title" data-i18n="join.s1.title">了解项目</h3>
+            <p class="step__text" data-i18n="join.s1.text">读一遍 README 与贡献指南，弄清楚这个项目在解决什么问题。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--reveal-delay:1">
+          <span class="step__num" aria-hidden="true">2</span>
+          <div class="step__body">
+            <h3 class="t-h3 step__title" data-i18n="join.s2.title">选择任务</h3>
+            <p class="step__text" data-i18n-html="join.s2.text">在 Issues 里找 <code>good first issue</code> 标签，挑一个你感兴趣的。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--reveal-delay:2">
+          <span class="step__num" aria-hidden="true">3</span>
+          <div class="step__body">
+            <h3 class="t-h3 step__title" data-i18n="join.s3.title">提交贡献</h3>
+            <p class="step__text" data-i18n="join.s3.text">Fork、修改、发起 Pull Request，我们会在两天内给出反馈。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--reveal-delay:3">
+          <span class="step__num" aria-hidden="true">4</span>
+          <div class="step__body">
+            <h3 class="t-h3 step__title" data-i18n="join.s4.title">成为成员</h3>
+            <p class="step__text" data-i18n="join.s4.text">持续贡献后受邀加入组织，参与每一季度的路线讨论。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="join-grid join-cards">
+        <article class="card join-card reveal" style="--reveal-delay:0">
+          <span class="join-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+          <h3 class="t-h3 join-card__title" data-i18n="join.c1.title">写代码</h3>
+          <p class="join-card__text" data-i18n="join.c1.text">修 bug、补测试、做性能优化。技术栈覆盖 TypeScript、Go、Rust。</p>
+          <a class="btn btn--sm btn--secondary" href="https://github.com/search?q=user%3ASeatar-org+label%3A%22good+first+issue%22+is%3Aopen&amp;type=issues" target="_blank" rel="noopener" data-i18n="join.c1.btn">查看开放任务</a>
+        </article>
+        <article class="card join-card reveal" style="--reveal-delay:1">
+          <span class="join-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-book-open"></use></svg></span>
+          <h3 class="t-h3 join-card__title" data-i18n="join.c2.title">写文档与翻译</h3>
+          <p class="join-card__text" data-i18n="join.c2.text">把晦涩的说明改成人话，或者把中文文档译成英文。</p>
+          <a class="btn btn--sm btn--secondary" href="https://github.com/search?q=user%3ASeatar-org+label%3Adocumentation+is%3Aopen&amp;type=issues" target="_blank" rel="noopener" data-i18n="join.c2.btn">认领一篇文档</a>
+        </article>
+        <article class="card join-card reveal" style="--reveal-delay:2">
+          <span class="join-card__icon"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-pen-tool"></use></svg></span>
+          <h3 class="t-h3 join-card__title" data-i18n="join.c3.title">设计与推广</h3>
+          <p class="join-card__text" data-i18n="join.c3.text">界面、图标、插画，或者帮我们把项目讲给更多人听。</p>
+          <a class="btn btn--sm btn--secondary" href="https://github.com/search?q=user%3ASeatar-org+label%3Adesign+is%3Aopen&amp;type=issues" target="_blank" rel="noopener" data-i18n="join.c3.btn">参与设计</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 贡献者与伙伴 ===================== -->
+  <section class="section" id="community">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="t-overline">Our Crew</span>
+        <h2 class="t-h2 section-head__title" data-i18n="community.title">同船的人</h2>
+        <p class="t-lead section-head__lead" data-i18n="community.lead">代码是会说话的简历。这些人把业余时间放进了海渡。</p>
+      </div>
+
+      <div class="crew section-body" id="crew" role="group" aria-label="贡献者" data-i18n-attr="aria-label:community.crew"></div>
+
+      <div class="partners" id="partners">
+        <p class="partners__label">Partners</p>
+        <div class="partners__row">
+          <span class="partners__item" title="开源港">
+            <svg viewBox="0 0 140 36" width="140" height="36" role="img" aria-label="开源港"><rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9" fill="none" stroke="#0E1A26" stroke-width="1.5"/><path d="M9 23c3-4 6-4 9 0s6 4 9 0" fill="none" stroke="#0E1A26" stroke-width="1.5" stroke-linecap="round"/><circle cx="26" cy="11" r="2.5" fill="#F5A524"/><text x="44" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0E1A26">OpenHarbor</text></svg>
+          </span>
+          <span class="partners__item" title="码上公益">
+            <svg viewBox="0 0 140 36" width="140" height="36" role="img" aria-label="码上公益"><path d="M18 6 30 12v12L18 30 6 24V12Z" fill="none" stroke="#0E1A26" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 18h10" stroke="#1E5A8C" stroke-width="2" stroke-linecap="round"/><text x="38" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0E1A26">CodeForGood</text></svg>
+          </span>
+          <span class="partners__item" title="灯塔计划">
+            <svg viewBox="0 0 140 36" width="140" height="36" role="img" aria-label="灯塔计划"><path d="M18 5v26" stroke="#0E1A26" stroke-width="1.5" stroke-linecap="round"/><path d="M18 9c6 0 9 4 9 9s-3 9-9 9" fill="none" stroke="#0E1A26" stroke-width="1.5"/><path d="M11 31h14" stroke="#0E1A26" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="6" r="2.5" fill="#F5A524"/><text x="34" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0E1A26">Lighthouse</text></svg>
+          </span>
+          <span class="partners__item" title="慢船社区">
+            <svg viewBox="0 0 140 36" width="140" height="36" role="img" aria-label="慢船社区"><path d="M5 24h26l-4 7H9Z" fill="none" stroke="#0E1A26" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 24V7l9 17" fill="none" stroke="#0E1A26" stroke-width="1.5" stroke-linejoin="round"/><text x="38" y="24" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0E1A26">SlowBoat</text></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 结尾行动区 ===================== -->
+  <div class="wave-sep" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
+      <path class="wave__back" d="M-600,40 q120,-60 240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 t240,0 L2040,80 L-600,80 Z"/>
+      <path class="wave__front" d="M0,40 q120,-60 240,0 t240,0 t240,0 t240,0 t240,0 t240,0 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="cta__stars" aria-hidden="true">
+      <span class="cta__star cta__star--1"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><use href="#i-star-4"></use></svg></span>
+      <span class="cta__star cta__star--2"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><use href="#i-star-4"></use></svg></span>
+      <span class="cta__star cta__star--3"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><use href="#i-star-4"></use></svg></span>
+    </div>
+    <div class="container">
+      <div class="cta__inner">
+        <h2 class="t-h2 cta__title" id="cta-title" data-i18n="cta.title">一起把技术渡给更多人</h2>
+        <p class="t-lead cta__lead" data-i18n="cta.lead">不必等到准备充分。带着你现在会的那一点点，先上船。</p>
+        <div class="cta__actions">
+          <a class="btn btn--lg btn--accent" href="https://github.com/Seatar-org" target="_blank" rel="noopener">
+            <span data-i18n="cta.start">开始贡献</span>
+            <svg viewBox="0 0 24 24" class="icon i-arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+          </a>
+          <a class="btn btn--lg btn--ghost" href="mailto:hello@seatar.org" data-i18n="cta.contact">联系我们</a>
+        </div>
+        <p class="cta__note" data-i18n-html="cta.note">也可以发邮件到 <a href="mailto:hello@seatar.org">hello@seatar.org</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__rule" aria-hidden="true"></div>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top" aria-label="海渡 SeaTar 首页" data-i18n-attr="aria-label:nav.home">
+          <img src="assets/brand/logo-horizontal-white.svg" alt="海渡 SeaTar" width="161" height="48">
+        </a>
+        <p class="footer__mission" data-i18n="footer.mission">公益技术组织。把知识从掌握它的人手里，摆渡到需要它的人手里。</p>
+        <div class="footer__social">
+          <a class="icon-btn icon-btn--sm" href="https://github.com/Seatar-org" target="_blank" rel="noopener" aria-label="SeaTar 的 GitHub" data-i18n-attr="aria-label:footer.github" data-tip="GitHub">
+            <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-github"></use></svg>
+          </a>
+          <a class="icon-btn icon-btn--sm" href="mailto:hello@seatar.org" aria-label="发邮件给 SeaTar" data-i18n-attr="aria-label:footer.mail;data-tip:footer.mailTip" data-tip="邮件">
+            <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-mail"></use></svg>
+          </a>
+          <a class="icon-btn icon-btn--sm" href="https://github.com/Seatar-org/blog" target="_blank" rel="noopener" aria-label="订阅 RSS" data-i18n-attr="aria-label:footer.rss" data-tip="RSS">
+            <svg viewBox="0 0 24 24" class="icon icon--16" aria-hidden="true"><use href="#i-rss"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 栏目名用 h2 而非 h4：页脚紧接正文 h2，用 h4 会跳级（10 章）；视觉仍是 h4 字号 -->
+      <nav class="footer__links" aria-label="页脚导航" data-i18n-attr="aria-label:footer.label">
+        <div class="footer__col">
+          <h2 class="footer__col-title" data-i18n="footer.c1">项目</h2>
+          <ul>
+            <li><a href="#projects" data-i18n="footer.c1.l1">全部项目</a></li>
+            <li><a href="#projects" data-i18n="footer.c1.l2">开发工具</a></li>
+            <li><a href="#projects" data-i18n="footer.c1.l3">教程资料</a></li>
+            <li><a href="#projects" data-i18n="footer.c1.l4">公益应用</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__col-title" data-i18n="footer.c2">参与</h2>
+          <ul>
+            <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-i18n="footer.c2.l1">贡献指南</a></li>
+            <li><a href="https://github.com/search?q=user%3ASeatar-org+is%3Aissue+is%3Aopen&amp;type=issues" target="_blank" rel="noopener" data-i18n="footer.c2.l2">开放任务</a></li>
+            <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener" data-i18n="footer.c2.l3">行为准则</a></li>
+            <li><a href="mailto:hello@seatar.org" data-i18n="footer.c2.l4">成为志愿者</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h2 class="footer__col-title" data-i18n="footer.c3">关于</h2>
+          <ul>
+            <li><a href="#about" data-i18n="footer.c3.l1">我们的使命</a></li>
+            <li><a href="mailto:hello@seatar.org" data-i18n="footer.c3.l2">联系我们</a></li>
+            <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/tree/main/assets/brand" target="_blank" rel="noopener" data-i18n="footer.c3.l3">品牌资源</a></li>
+            <li><a href="https://github.com/Seatar-org/SeaTar-Main_site/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.c3.l4">开源协议</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p data-i18n="footer.copy">© 2026 海渡 SeaTar · 代码以 MIT 协议开源，内容以 CC BY 4.0 协议共享</p>
+      <p data-i18n-html="footer.host">用 GitHub Pages 托管 · <a href="https://github.com/Seatar-org/SeaTar-Main_site/edit/main/index.html" target="_blank" rel="noopener">在 GitHub 上编辑此页</a></p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" type="button" id="back-to-top" aria-label="回到顶部" data-i18n-attr="aria-label:backTop">
+  <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<div class="sr-only" role="status" aria-live="polite" id="live"></div>
+</body>
+</html>

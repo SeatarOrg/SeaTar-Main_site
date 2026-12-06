@@ -1,0 +1,129 @@
+{
+  "updated": "2026-12-04",
+  "categories": [
+    { "id": "all", "label": "全部", "en": { "label": "All" } },
+    { "id": "devtools", "label": "开发工具", "en": { "label": "Developer tools" } },
+    { "id": "tutorial", "label": "教程资料", "en": { "label": "Tutorials" } },
+    { "id": "public", "label": "公益应用", "en": { "label": "Public-interest apps" } },
+    { "id": "design", "label": "设计资源", "en": { "label": "Design resources" } }
+  ],
+  "items": [
+    {
+      "id": "ferry-cli",
+      "name": "渡口 CLI",
+      "summary": "把团队里反复粘贴的脚本收进一条命令：初始化、构建、发布、回滚，全部离线可用，不依赖任何云服务。",
+      "category": "devtools",
+      "tags": ["TypeScript", "Node.js", "Rust"],
+      "status": "hiring",
+      "statusLabel": "招募中",
+      "repo": "https://github.com/Seatar-org/ferry-cli",
+      "demo": "https://seatar-org.github.io/ferry-cli",
+      "stars": 1240,
+      "forks": 86,
+      "icon": "ferry",
+      "en": {
+        "name": "Ferry CLI",
+        "summary": "One command for the scripts your team keeps pasting around: init, build, release, and roll back. Works fully offline, no cloud services required.",
+        "statusLabel": "Seeking help"
+      }
+    },
+    {
+      "id": "tide",
+      "name": "潮汐 Tide",
+      "summary": "本地服务编排器，一条 YAML 描述端口、依赖与启动顺序，适合同时维护七八个微服务的前端团队。",
+      "category": "devtools",
+      "tags": ["Go", "YAML", "CLI"],
+      "status": "stable",
+      "statusLabel": "稳定版",
+      "repo": "https://github.com/Seatar-org/tide",
+      "demo": "",
+      "stars": 876,
+      "forks": 54,
+      "icon": "wave",
+      "en": {
+        "name": "Tide",
+        "summary": "A local service orchestrator. One YAML file describes ports, dependencies, and start order, for front-end teams juggling seven or eight microservices.",
+        "statusLabel": "Stable"
+      }
+    },
+    {
+      "id": "chart",
+      "name": "海图手册",
+      "summary": "从零到上线的工程实践手册，覆盖环境搭建、代码评审、发布与值班，每一章都配有可运行的示例仓库。",
+      "category": "tutorial",
+      "tags": ["Markdown", "教程", "工程实践"],
+      "status": "done",
+      "statusLabel": "已完成",
+      "repo": "https://github.com/Seatar-org/chart",
+      "demo": "https://seatar-org.github.io/chart",
+      "stars": 2310,
+      "forks": 168,
+      "icon": "book-open",
+      "en": {
+        "name": "Sea Chart Handbook",
+        "summary": "An engineering handbook from zero to production: environment setup, code review, releases, and on-call. Every chapter comes with a runnable example repo.",
+        "tags": ["Markdown", "Tutorial", "Engineering"],
+        "statusLabel": "Complete"
+      }
+    },
+    {
+      "id": "beacon",
+      "name": "灯塔 Beacon",
+      "summary": "为乡村学校做的离线课程资源站，一台旧电脑就能跑起来，断网也能浏览全部课程与练习题。",
+      "category": "public",
+      "tags": ["Vue", "PWA", "离线优先"],
+      "status": "hiring",
+      "statusLabel": "招募中",
+      "repo": "https://github.com/Seatar-org/beacon",
+      "demo": "https://seatar-org.github.io/beacon",
+      "stars": 642,
+      "forks": 41,
+      "icon": "lighthouse",
+      "en": {
+        "name": "Beacon",
+        "summary": "An offline course library for rural schools. It runs on one old computer, and every lesson and exercise stays available without internet.",
+        "tags": ["Vue", "PWA", "Offline-first"],
+        "statusLabel": "Seeking help"
+      }
+    },
+    {
+      "id": "orbit",
+      "name": "星轨设计系统",
+      "summary": "基于本美术规范实现的开源设计系统：颜色、字阶、间距与组件状态全部 Token 化，可直接接入业务项目。",
+      "category": "design",
+      "tags": ["Figma", "CSS", "Design Token"],
+      "status": "done",
+      "statusLabel": "已完成",
+      "repo": "https://github.com/Seatar-org/orbit",
+      "demo": "https://seatar-org.github.io/orbit",
+      "stars": 1534,
+      "forks": 97,
+      "icon": "star-4",
+      "en": {
+        "name": "Orbit Design System",
+        "summary": "An open-source design system built from this site's design spec. Colors, type scale, spacing, and component states are all tokens you can drop into a product.",
+        "statusLabel": "Complete"
+      }
+    },
+    {
+      "id": "buoy",
+      "name": "浮标 Buoy",
+      "summary": "公益求助信息聚合平台，把散落在各个群里的求助整理成可检索的条目，并跟踪每一条的进展。",
+      "category": "public",
+      "tags": ["React", "PostgreSQL", "公益"],
+      "status": "hiring",
+      "statusLabel": "招募中",
+      "repo": "https://github.com/Seatar-org/buoy",
+      "demo": "",
+      "stars": 418,
+      "forks": 33,
+      "icon": "anchor",
+      "en": {
+        "name": "Buoy",
+        "summary": "Collects help requests scattered across group chats into searchable entries and tracks the progress of each one.",
+        "tags": ["React", "PostgreSQL", "Nonprofit"],
+        "statusLabel": "Seeking help"
+      }
+    }
+  ]
+}

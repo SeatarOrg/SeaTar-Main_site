@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-04",
+  "items": [
+    { "key": "projects", "value": 12, "label": "开源项目", "suffix": "", "decimals": 0, "en": { "label": "Open-source projects" } },
+    { "key": "contributors", "value": 86, "label": "贡献者", "suffix": "", "decimals": 0, "en": { "label": "Contributors" } },
+    { "key": "posts", "value": 140, "label": "技术文章", "suffix": "", "decimals": 0, "en": { "label": "Technical articles" } },
+    { "key": "stars", "value": 3.2, "label": "累计 Star", "suffix": "k", "decimals": 1, "en": { "label": "GitHub stars" } }
+  ]
+}

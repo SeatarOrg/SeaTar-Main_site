@@ -1,0 +1,69 @@
+{
+  "updated": "2026-12-04",
+  "items": [
+    {
+      "slug": "static-site-without-framework",
+      "category": "工程实践",
+      "title": "不引入框架，也能把静态站点做到 Lighthouse 100 分",
+      "excerpt": "我们把官网的 HTML、CSS、JS 全部拆开称重：哪些字节是必要的，哪些是自己的历史包袱。这篇文章给出完整的预算表和逐项优化记录。",
+      "date": "2026-11-28",
+      "readingTime": 14,
+      "url": "https://github.com/Seatar-org/blog/blob/main/posts/static-site-budget.md",
+      "cover": "",
+      "featured": true,
+      "en": {
+        "category": "Engineering",
+        "title": "A Lighthouse 100 static site, without a framework",
+        "excerpt": "We weighed every byte of our site's HTML, CSS, and JS to see which ones were necessary and which were our own baggage. Here is the full budget and a log of every optimization."
+      }
+    },
+    {
+      "slug": "design-spec-in-the-open",
+      "category": "团队",
+      "title": "我们为什么把设计稿和美术规范一起开源",
+      "excerpt": "设计文档公开之后，最先受益的其实是我们自己。",
+      "date": "2026-11-19",
+      "readingTime": 8,
+      "url": "https://github.com/Seatar-org/blog/blob/main/posts/open-design-spec.md",
+      "cover": "",
+      "featured": false,
+      "en": {
+        "category": "Team",
+        "title": "Why we open-sourced our design files and spec",
+        "excerpt": "Once the design docs were public, the first people to benefit were us."
+      }
+    },
+    {
+      "slug": "a11y-checklist",
+      "category": "无障碍",
+      "title": "一份可以直接贴进 Pull Request 的无障碍检查清单",
+      "excerpt": "对比度、焦点环、语义标题、键盘顺序，八条当天就能改完的硬指标。",
+      "date": "2026-11-07",
+      "readingTime": 11,
+      "url": "https://github.com/Seatar-org/blog/blob/main/posts/a11y-checklist.md",
+      "cover": "",
+      "featured": false,
+      "en": {
+        "category": "Accessibility",
+        "title": "An accessibility checklist you can paste into a pull request",
+        "excerpt": "Contrast, focus rings, semantic headings, keyboard order: eight hard checks you can fix the same day."
+      }
+    },
+    {
+      "slug": "actions-gotchas",
+      "category": "工程实践",
+      "title": "从零配置 GitHub Actions，我们踩过的七个坑",
+      "excerpt": "缓存键、权限模型、矩阵策略的隐式行为，以及为什么不要在 CI 里跑格式化。",
+      "date": "2026-10-23",
+      "readingTime": 9,
+      "url": "https://github.com/Seatar-org/blog/blob/main/posts/actions-gotchas.md",
+      "cover": "",
+      "featured": false,
+      "en": {
+        "category": "Engineering",
+        "title": "Seven GitHub Actions pitfalls we hit setting up from scratch",
+        "excerpt": "Cache keys, the permissions model, implicit matrix behavior, and why you shouldn't run formatters in CI."
+      }
+    }
+  ]
+}

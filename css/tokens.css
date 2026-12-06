@@ -1,0 +1,86 @@
+/* ==========================================================================
+   SeaTar · tokens.css
+   与《海渡 SeaTar 官网美术设计规范》第 12 章一一对应，任何数值都不在别处硬编码。
+   ========================================================================== */
+
+:root {
+  /* 色彩 · 海蓝 */
+  --sea-50:  #F3F9FD;  --sea-100: #E3F1FB;  --sea-200: #BFDDF3;
+  --sea-300: #7DBBE8;  --sea-500: #2878B8;  --sea-600: #1E5A8C;
+  --sea-700: #164066;  --sea-800: #0F2B45;  --sea-900: #0A1F33;
+
+  /* 色彩 · 灯塔橙 */
+  --amber-100: #FEF3DC; --amber-400: #F5A524; --amber-500: #E08E0B;
+  --amber-600: #C77A06; --amber-700: #8A5A00;
+
+  /* 色彩 · 墨灰 */
+  --ink-900: #0E1A26;  --ink-600: #4A5868;  --ink-500: #637285;
+  --ink-400: #7A8899;  --ink-200: #D5DDE6;  --ink-100: #EDF1F5;
+  --white:   #FFFFFF;
+
+  /* 色彩 · 功能 */
+  --success: #157A53;  --success-bg: #E3F4EC;  --success-on-dark: #6ED3A8;
+  --warning: #9A6A00;  --danger: #C43D3D;
+
+  /* 色彩 · 代码高亮（背景 --sea-800） */
+  --code-text: var(--sea-100);     --code-keyword: var(--amber-400);
+  --code-function: var(--sea-300); --code-string: #6ED3A8;
+  --code-number: #F7B2C9;          --code-comment: #8FA3B8;
+
+  /* 渐变与透明白 */
+  --gradient-deep-sea: linear-gradient(180deg, var(--sea-900) 0%, var(--sea-700) 100%);
+  --white-8:  rgba(255,255,255,0.08);
+  --white-16: rgba(255,255,255,0.16);
+  --white-50: rgba(255,255,255,0.50);
+
+  /* 字体 */
+  --font-sans: "Inter", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* 字号（移动端数值，桌面端见 4.2 节，用 clamp() 过渡） */
+  --text-display: clamp(36px, 2.4vw + 26px, 56px);
+  --text-h1:      clamp(30px, 1.2vw + 26px, 40px);
+  --text-h2:      clamp(26px, 0.75vw + 23px, 32px);
+  --text-h3:      clamp(20px, 0.25vw + 19px, 22px);
+  --text-h4:      clamp(17px, 0.12vw + 16.5px, 18px);
+  --text-lead:    clamp(17px, 0.37vw + 15.6px, 20px);
+  --text-body: 16px;  --text-small: 14px;  --text-caption: 12px;
+  --text-overline: 13px;  --text-code: 14px;
+  --text-stat:    clamp(32px, 1.5vw + 26px, 44px);
+
+  /* 间距 */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;  --space-4: 16px;
+  --space-5: 24px;  --space-6: 32px;  --space-7: 48px;  --space-8: 64px;
+  --space-9: 96px;  --space-10: 128px;
+
+  /* 圆角 */
+  --radius-sm: 6px;  --radius-md: 10px;  --radius-lg: 16px;
+  --radius-xl: 24px; --radius-full: 9999px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(10,31,51,0.06), 0 1px 3px rgba(10,31,51,0.08);
+  --shadow-md: 0 4px 12px rgba(10,31,51,0.08), 0 2px 4px rgba(10,31,51,0.04);
+  --shadow-lg: 0 16px 40px rgba(10,31,51,0.12), 0 4px 12px rgba(10,31,51,0.06);
+  --shadow-accent: 0 6px 16px rgba(245,165,36,0.32);
+
+  /* 层级 */
+  --z-base: 0; --z-raised: 10; --z-nav: 100; --z-backtop: 150;
+  --z-drawer: 300; --z-skip: 500;
+
+  /* 布局 */
+  --container-max: 1200px;
+  --prose-max: 680px;
+  --nav-height: 72px;          /* 移动端 60px */
+  --scroll-offset: 88px;
+
+  /* 动效 */
+  --duration-fast: 80ms;  --duration-base: 160ms;
+  --duration-medium: 240ms;  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 断点差异：移动端导航高 60px（5.1 / 6.11 节） */
+@media (max-width: 1023px) {
+  :root { --nav-height: 60px; }
+}
